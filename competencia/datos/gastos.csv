@@ -1,2 +1,12 @@
 fecha,paso,actor,run_id,estado,costo_usd
-2026-12-13T23:27:12+00:00,descubrir_hashtags,apify~instagram-hashtag-scraper,a5FiQXrC20jEpinff,SUCCEEDED,0.2340
+2026-12-13T23:27:12+00:00,descubrir_hashtags,apify~instagram-hashtag-scraper,a5FiQXrC20jEpinff,SUCCEEDED,0.3120
+2026-12-13T23:28:56+00:00,ig_perfiles,apify~instagram-profile-scraper,GzaNJRa01rgTeCRz3,SUCCEEDED,0.0130
+2026-12-13T23:29:37+00:00,ig_posts,apify~instagram-post-scraper,KVdlQEBXZ3kl5UkTg,SUCCEEDED,0.3375
+2026-12-13T23:29:48+00:00,ig_comentarios,apidojo~instagram-comments-scraper-api,Dtvt4ad0Bb070I0s1,SUCCEEDED,0.0050
+2026-12-13T23:31:00+00:00,meta_anuncios,apify~facebook-ads-scraper,x5Mg3odNhKJq73geC,SUCCEEDED,0.1450
+2026-12-13T23:31:10+00:00,web_aprendeycrece_conmigo,apify~rag-web-browser,VJgs0TPRohoscwo3H,SUCCEEDED,0.0041
+2026-12-13T23:31:31+00:00,web_aprendemosjuntos_daisy,apify~rag-web-browser,VJVGuFrU8wd5Cuohv,SUCCEEDED,0.0041
+2026-12-13T23:31:42+00:00,web_estimulacion_kids_,apify~rag-web-browser,20pc25Q7QVYlsCRiK,SUCCEEDED,0.0018
+2026-12-13T23:31:53+00:00,web_aprendeconmicaela,apify~rag-web-browser,aUDHV9zLbd5KDBqlg,SUCCEEDED,0.0041
+2026-12-13T23:32:03+00:00,web_chikihacks,apify~rag-web-browser,Ixjmfhm6NwvSsYdfM,SUCCEEDED,0.0041
+2026-12-13T23:33:52+00:00,ig_comentarios,apify~instagram-comment-scraper,fo7eC8Cv4woRwV17B,SUCCEEDED,0.5876

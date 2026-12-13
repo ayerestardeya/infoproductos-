@@ -38,3 +38,9 @@ anuncios Meta de todos los países pero solo en español; tope de 5 USD
 por análisis; primero hacer una corrida chica (5 marcas) para validar; 
 antes de analizar marcas descubiertas por hashtag, mostrarle la lista para 
 que elija.
+Corrida chica hecha 13-dic-2026 (1,42 USD de 2). Aprendizajes: el Actor de
+comentarios de apidojo limita a 10 items en plan gratis, así que se usa el
+oficial apify/instagram-comment-scraper; el usageTotalUsd de Apify se
+actualiza tarde (el costo se calcula con eventos cobrados x precio); buscar
+anuncios por palabra clave trae ruido, hay que usar la URL de la página de FB.
+Nicolás pide separar Chile/LatAm de España en los informes.

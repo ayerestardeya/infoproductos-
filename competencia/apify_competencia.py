@@ -34,7 +34,7 @@ DIAS = 90
 A_HASHTAG = "apify~instagram-hashtag-scraper"
 A_PERFIL = "apify~instagram-profile-scraper"
 A_POSTS = "apify~instagram-post-scraper"
-A_COMENT = "apidojo~instagram-comments-scraper-api"
+A_COMENT = "apify~instagram-comment-scraper"  # apidojo limita a 10 items en plan gratis
 A_TIKTOK = "clockworks~tiktok-profile-scraper"
 A_ADS = "apify~facebook-ads-scraper"
 A_WEB = "apify~rag-web-browser"
@@ -93,7 +93,7 @@ def correr(actor, entrada, tope_usd, etiqueta):
     while run["status"] in ("READY", "RUNNING"):
         time.sleep(10)
         run = http("GET", f"{BASE}/actor-runs/{rid}")["data"]
-    costo = run.get("usageTotalUsd") or 0
+    costo = costo_real(rid)
     PRESUPUESTO["gastado"] += costo
     registrar_gasto(etiqueta, actor, rid, run["status"], costo)
     print(f"     estado {run['status']}, costo {costo:.3f} USD", flush=True)
@@ -104,6 +104,20 @@ def correr(actor, entrada, tope_usd, etiqueta):
         if len(lote) < 1000:
             return items
         off += 1000
+
+
+def costo_real(rid):
+    """Costo cobrado: eventos cobrados x precio. Se relee varias veces porque Apify
+    actualiza el conteo unos segundos después de terminar la corrida."""
+    mejor = 0.0
+    for _ in range(4):
+        d = http("GET", f"{BASE}/actor-runs/{rid}")["data"]
+        precios = ((d.get("pricingInfo") or {}).get("pricingPerEvent") or {}).get("actorChargeEvents") or {}
+        cobrado = sum(n * (precios.get(e) or {}).get("eventPriceUsd", 0)
+                      for e, n in (d.get("chargedEventCounts") or {}).items())
+        mejor = max(mejor, cobrado, d.get("usageTotalUsd") or 0)
+        time.sleep(5)
+    return mejor
 
 
 def registrar_gasto(etiqueta, actor, rid, estado, costo):
@@ -175,6 +189,33 @@ def leer_marcas(filtro):
     return marcas
 
 
+def comentarios(top, n_posts, por_post):
+    """Comentarios de los n_posts con más interacción por marca (que tengan comentarios)."""
+    elegidos = []
+    for u in sorted({f["usuario"] for f in top}):
+        filas = [f for f in top if f["usuario"] == u and int(f["comentarios"] or 0) > 0]
+        elegidos += sorted(filas, key=lambda f: int(f["interaccion"]), reverse=True)[:n_posts]
+    urls = [f["url"] for f in elegidos if f["url"]]
+    if not urls:
+        return
+    coms = correr(A_COMENT, {"directUrls": urls, "resultsLimit": por_post, "includeNestedComments": False},
+                  0.01 + 0.0027 * por_post * len(urls), "ig_comentarios")
+    dueño = {f["url"].rstrip("/"): f["usuario"] for f in elegidos}
+    filas = []
+    for c in coms:
+        url = (g(c, "postUrl", "inputUrl") or "").rstrip("/")
+        filas.append({"marca": dueño.get(url, ""), "post_url": url,
+                      "usuario_comenta": g(c, "ownerUsername", "owner.username"),
+                      "fecha": g(c, "timestamp"), "texto": (g(c, "text") or "").replace("\n", " "),
+                      "likes": g(c, "likesCount")})
+    escribir("instagram_comentarios.csv", filas, ["marca", "post_url", "usuario_comenta", "fecha", "texto", "likes"])
+
+
+def solo_comentarios(args):
+    with (DATOS / "instagram_top10.csv").open(encoding="utf-8") as f:
+        comentarios(list(csv.DictReader(f)), args.top_comentarios, args.comentarios_por_post)
+
+
 def analizar(args):
     marcas = leer_marcas(args.marcas)
     n = len(marcas)
@@ -191,6 +232,10 @@ def analizar(args):
     } for p in perf], ["usuario", "nombre", "seguidores", "seguidos", "posts_totales", "bio", "link_bio",
                        "verificada", "categoria"])
     seguidores = {str(g(p, "username")).lower(): g(p, "followersCount") or 0 for p in perf}
+    link_bio = {str(g(p, "username")).lower(): g(p, "externalUrl") for p in perf}
+    for m in marcas:  # sin página de venta conocida: usar el link de la bio
+        if not m.get("pagina_venta") and link_bio.get(m["instagram"].lower()):
+            m["pagina_venta"] = link_bio[m["instagram"].lower()]
 
     # 2. Posts y reels de los últimos 90 días
     posts = correr(A_POSTS, {"username": usuarios, "resultsLimit": args.posts, "onlyPostsNewerThan": desde,
@@ -219,15 +264,7 @@ def analizar(args):
         top += sorted([f for f in filas_posts if f["usuario"] == u], key=lambda f: f["interaccion"], reverse=True)[:10]
     escribir("instagram_top10.csv", top, ["usuario", "fecha", "tipo", "url", "texto", "likes", "comentarios",
                                           "vistas", "interaccion", "tasa_interaccion_pct"])
-    urls_top = [f["url"] for f in top if f["url"] and f["comentarios"]]
-    if urls_top:
-        coms = correr(A_COMENT, {"startUrls": urls_top, "maxCommentsPerPost": 15},
-                      0.01 + 0.008 * len(urls_top), "ig_comentarios")
-        escribir("instagram_comentarios.csv", [{
-            "post_url": g(c, "postUrl", "inputUrl", "post.url"), "usuario_comenta": g(c, "user.username", "ownerUsername", "username"),
-            "fecha": g(c, "createdAt", "timestamp"), "texto": (g(c, "message", "text") or "").replace("\n", " "),
-            "likes": g(c, "likeCount", "likesCount"),
-        } for c in coms], ["post_url", "usuario_comenta", "fecha", "texto", "likes"])
+    comentarios(top, args.top_comentarios, args.comentarios_por_post)
 
     # 4. TikTok (solo marcas con usuario en marcas.csv)
     tt = [m["tiktok"].lstrip("@") for m in marcas if m.get("tiktok")]
@@ -252,7 +289,7 @@ def analizar(args):
             urls_ads.append({"url": m["facebook_pagina"]})
         else:
             q = urllib.parse.urlencode({"active_status": "active", "ad_type": "all", "country": "ALL",
-                                        "content_languages[0]": "es", "q": m["nombre"],
+                                        "content_languages[0]": "es", "q": m.get("busqueda_anuncios") or m["nombre"],
                                         "search_type": "keyword_exact_phrase", "media_type": "all"})
             urls_ads.append({"url": f"https://www.facebook.com/ads/library/?{q}"})
     ads = correr(A_ADS, {"startUrls": urls_ads, "resultsLimit": 20, "activeStatus": "active"},
@@ -303,11 +340,16 @@ def main():
     for p in (d, a):
         p.add_argument("--presupuesto", type=float, default=5.0,
                        help="USD máximos para esta corrida (además del crédito restante de la cuenta)")
+    c = sub.add_parser("comentarios", help="solo comentarios, a partir de datos/instagram_top10.csv")
+    for p in (a, c):
+        p.add_argument("--top-comentarios", type=int, default=5, help="posts por marca de los que traer comentarios")
+        p.add_argument("--comentarios-por-post", type=int, default=10)
+    c.add_argument("--presupuesto", type=float, default=5.0)
     args = ap.parse_args()
     PRESUPUESTO["max"] = args.presupuesto
     DATOS.mkdir(parents=True, exist_ok=True)
     try:
-        {"descubrir": descubrir, "analizar": analizar}[args.cmd](args)
+        {"descubrir": descubrir, "analizar": analizar, "comentarios": solo_comentarios}[args.cmd](args)
     except SinCredito as e:
         sys.exit(f"DETENIDO: {e}\nGastado en esta corrida: {PRESUPUESTO['gastado']:.3f} USD")
     print(f"Gastado en esta corrida: {PRESUPUESTO['gastado']:.3f} USD")
