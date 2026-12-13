@@ -61,7 +61,8 @@ def http(method, url, body=None):
         sys.exit(f"Error HTTP {e.code} en {url.split('?')[0]}: {e.read().decode()[:400]}")
 
 
-PRESUPUESTO = {"max": 5.0, "gastado": 0.0}
+PRESUPUESTO = {"max": 5.0, "gastado": 0.0, "techo_uso": None, "uso_inicio": None}
+ANEXAR = {"on": False}
 
 
 def credito_restante():
@@ -83,6 +84,14 @@ def correr(actor, entrada, tope_usd, etiqueta):
     resto_pres = PRESUPUESTO["max"] - PRESUPUESTO["gastado"]
     print(f"  [crédito] usado {usado:.3f} de {maximo:.2f} USD este ciclo, quedan {queda:.3f}; "
           f"presupuesto de esta corrida restante {resto_pres:.3f}", flush=True)
+    if PRESUPUESTO["uso_inicio"] is None:
+        PRESUPUESTO["uso_inicio"] = usado
+    if PRESUPUESTO["techo_uso"] is not None:
+        # el uso de la cuenta se actualiza con retraso: se toma el mayor entre lo que dice
+        # la cuenta y lo que esta corrida ya sabe que gastó
+        efectivo = max(usado, PRESUPUESTO["uso_inicio"] + PRESUPUESTO["gastado"])
+        resto_pres = min(resto_pres, PRESUPUESTO["techo_uso"] - efectivo)
+        print(f"  [techo] uso efectivo {efectivo:.3f}, techo {PRESUPUESTO['techo_uso']:.3f}", flush=True)
     if tope_usd > queda or tope_usd > resto_pres:
         raise SinCredito(f"{etiqueta}: necesita hasta {tope_usd:.3f} USD y no alcanza "
                          f"(crédito {queda:.3f}, presupuesto {resto_pres:.3f}). Me detengo.")
@@ -132,9 +141,14 @@ def registrar_gasto(etiqueta, actor, rid, estado, costo):
 
 def escribir(nombre, filas, columnas):
     p = DATOS / nombre
-    with p.open("w", newline="", encoding="utf-8") as f:
+    anexar = ANEXAR["on"] and p.exists()
+    if anexar:
+        with p.open(encoding="utf-8") as f:
+            columnas = next(csv.reader(f))  # respetar las columnas existentes
+    with p.open("a" if anexar else "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=columnas, extrasaction="ignore")
-        w.writeheader()
+        if not anexar:
+            w.writeheader()
         for fila in filas:
             w.writerow({k: ("" if fila.get(k) is None else fila.get(k)) for k in columnas})
     print(f"  guardado {p.relative_to(RAIZ.parent)} ({len(filas)} filas)")
@@ -153,8 +167,9 @@ def g(d, *claves):
 
 # ---------------------------------------------------------------- descubrir
 def descubrir(args):
-    items = correr(A_HASHTAG, {"hashtags": HASHTAGS, "resultsType": "posts", "resultsLimit": args.por_hashtag},
-                   0.60, "descubrir_hashtags")
+    tags = [h.strip().lstrip("#") for h in args.hashtags.split(",")] if args.hashtags else HASHTAGS
+    items = correr(A_HASHTAG, {"hashtags": tags, "resultsType": "posts", "resultsLimit": args.por_hashtag},
+                   0.01 + 0.0027 * args.por_hashtag * len(tags), "descubrir_" + args.salida.replace(".csv", ""))
     cuentas = {}
     for it in items:
         u = g(it, "ownerUsername")
@@ -166,24 +181,24 @@ def descubrir(args):
         c["posts_en_muestra"] += 1
         c["likes_sum"] += g(it, "likesCount") or 0
         c["comentarios_sum"] += g(it, "commentsCount") or 0
-        c["hashtags"].update(h.lower() for h in (it.get("hashtags") or []) if h.lower() in HASHTAGS)
+        c["hashtags"].update(h.lower() for h in (it.get("hashtags") or []) if h.lower() in [t.lower() for t in tags])
         if not c["ejemplo_texto"]:
             c["ejemplo_texto"] = (g(it, "caption") or "")[:200].replace("\n", " ")
             c["ejemplo_url"] = g(it, "url") or ""
     filas = sorted(cuentas.values(), key=lambda c: (c["posts_en_muestra"], c["likes_sum"]), reverse=True)
     for c in filas:
         c["hashtags"] = " ".join(sorted(c["hashtags"]))
-    escribir("candidatas.csv", filas, ["instagram", "nombre", "posts_en_muestra", "likes_sum", "comentarios_sum",
+    escribir(args.salida, filas, ["instagram", "nombre", "posts_en_muestra", "likes_sum", "comentarios_sum",
                                        "hashtags", "ejemplo_texto", "ejemplo_url"])
 
 
 # ---------------------------------------------------------------- analizar
 def leer_marcas(filtro):
     with MARCAS.open(encoding="utf-8") as f:
-        marcas = [m for m in csv.DictReader(f) if m.get("instagram")]
+        marcas = [m for m in csv.DictReader(f) if m.get("instagram") or m.get("facebook_pagina")]
     if filtro:
         quiero = {x.strip().lower() for x in filtro.split(",")}
-        marcas = [m for m in marcas if m["instagram"].lower() in quiero or m["nombre"].lower() in quiero]
+        marcas = [m for m in marcas if (m["instagram"] or "").lower() in quiero or m["nombre"].lower() in quiero]
     if not marcas:
         sys.exit("No hay marcas que analizar (revisa competencia/marcas.csv).")
     return marcas
@@ -216,117 +231,147 @@ def solo_comentarios(args):
         comentarios(list(csv.DictReader(f)), args.top_comentarios, args.comentarios_por_post)
 
 
+PASOS = ["perfiles", "posts", "comentarios", "tiktok", "anuncios", "web"]
+
+
 def analizar(args):
     marcas = leer_marcas(args.marcas)
+    pasos = [x.strip() for x in args.pasos.split(",")] if args.pasos else PASOS
     n = len(marcas)
-    usuarios = [m["instagram"] for m in marcas]
+    usuarios = [m["instagram"] for m in marcas if m["instagram"]]
     desde = (datetime.now(timezone.utc) - timedelta(days=DIAS)).strftime("%Y-%m-%d")
-    print(f"Analizando {n} marcas desde {desde}: {', '.join(usuarios)}")
+    print(f"Analizando {n} marcas desde {desde} (pasos: {','.join(pasos)}): {', '.join(usuarios)}")
 
     # 1. Perfiles
-    perf = correr(A_PERFIL, {"usernames": usuarios}, 0.01 + 0.003 * n, "ig_perfiles")
-    escribir("instagram_perfiles.csv", [{
-        "usuario": g(p, "username"), "nombre": g(p, "fullName"), "seguidores": g(p, "followersCount"),
-        "seguidos": g(p, "followsCount"), "posts_totales": g(p, "postsCount"), "bio": g(p, "biography"),
-        "link_bio": g(p, "externalUrl"), "verificada": g(p, "verified"), "categoria": g(p, "businessCategoryName"),
-    } for p in perf], ["usuario", "nombre", "seguidores", "seguidos", "posts_totales", "bio", "link_bio",
-                       "verificada", "categoria"])
-    seguidores = {str(g(p, "username")).lower(): g(p, "followersCount") or 0 for p in perf}
-    link_bio = {str(g(p, "username")).lower(): g(p, "externalUrl") for p in perf}
+    if "perfiles" in pasos:
+        perf = correr(A_PERFIL, {"usernames": usuarios}, 0.01 + 0.003 * n, "ig_perfiles")
+        escribir("instagram_perfiles.csv", [{
+            "usuario": g(p, "username"), "nombre": g(p, "fullName"), "seguidores": g(p, "followersCount"),
+            "seguidos": g(p, "followsCount"), "posts_totales": g(p, "postsCount"), "bio": g(p, "biography"),
+            "link_bio": g(p, "externalUrl"), "verificada": g(p, "verified"), "categoria": g(p, "businessCategoryName"),
+        } for p in perf], ["usuario", "nombre", "seguidores", "seguidos", "posts_totales", "bio", "link_bio",
+                           "verificada", "categoria"])
+    with (DATOS / "instagram_perfiles.csv").open(encoding="utf-8") as f:
+        perfiles = {r["usuario"].lower(): r for r in csv.DictReader(f)}
+    seguidores = {u: int(r["seguidores"] or 0) for u, r in perfiles.items()}
     for m in marcas:  # sin página de venta conocida: usar el link de la bio
-        if not m.get("pagina_venta") and link_bio.get(m["instagram"].lower()):
-            m["pagina_venta"] = link_bio[m["instagram"].lower()]
+        if not m.get("pagina_venta") and perfiles.get(m["instagram"].lower(), {}).get("link_bio"):
+            m["pagina_venta"] = perfiles[m["instagram"].lower()]["link_bio"]
 
-    # 2. Posts y reels de los últimos 90 días
-    posts = correr(A_POSTS, {"username": usuarios, "resultsLimit": args.posts, "onlyPostsNewerThan": desde,
-                             "dataDetailLevel": "detailedData"}, 0.01 + 0.0028 * args.posts * n, "ig_posts")
-    filas_posts = []
-    for p in posts:
-        likes = g(p, "likesCount") or 0
-        likes = 0 if likes < 0 else likes  # -1 = likes ocultos
-        com = g(p, "commentsCount") or 0
-        u = (g(p, "ownerUsername") or "").lower()
-        filas_posts.append({
-            "usuario": u, "fecha": g(p, "timestamp"), "tipo": g(p, "productType", "type"), "url": g(p, "url"),
-            "texto": (g(p, "caption") or "").replace("\n", " "), "hashtags": " ".join(p.get("hashtags") or []),
-            "likes": likes, "comentarios": com, "vistas": g(p, "videoViewCount", "videoPlayCount"),
-            "interaccion": likes + com,
-            "tasa_interaccion_pct": round(100 * (likes + com) / seguidores[u], 2) if seguidores.get(u) else "",
-            "likes_ocultos": (g(p, "likesCount") or 0) < 0,
-        })
-    escribir("instagram_posts.csv", filas_posts, ["usuario", "fecha", "tipo", "url", "texto", "hashtags", "likes",
-                                                  "comentarios", "vistas", "interaccion", "tasa_interaccion_pct",
-                                                  "likes_ocultos"])
+    # 2. Posts y reels de los últimos 90 días + 10 mejores por marca
+    if "posts" in pasos:
+        posts = correr(A_POSTS, {"username": usuarios, "resultsLimit": args.posts, "onlyPostsNewerThan": desde,
+                                 "dataDetailLevel": "detailedData"}, 0.01 + 0.0028 * args.posts * n, "ig_posts")
+        filas_posts = []
+        for p in posts:
+            likes = g(p, "likesCount") or 0
+            likes = 0 if likes < 0 else likes  # -1 = likes ocultos
+            com = g(p, "commentsCount") or 0
+            u = (g(p, "ownerUsername") or "").lower()
+            filas_posts.append({
+                "usuario": u, "fecha": g(p, "timestamp"), "tipo": g(p, "productType", "type"), "url": g(p, "url"),
+                "texto": (g(p, "caption") or "").replace("\n", " "), "hashtags": " ".join(p.get("hashtags") or []),
+                "likes": likes, "comentarios": com, "vistas": g(p, "videoViewCount", "videoPlayCount"),
+                "interaccion": likes + com,
+                "tasa_interaccion_pct": round(100 * (likes + com) / seguidores[u], 2) if seguidores.get(u) else "",
+                "likes_ocultos": (g(p, "likesCount") or 0) < 0,
+            })
+        escribir("instagram_posts.csv", filas_posts, ["usuario", "fecha", "tipo", "url", "texto", "hashtags", "likes",
+                                                      "comentarios", "vistas", "interaccion", "tasa_interaccion_pct",
+                                                      "likes_ocultos"])
+        top = []
+        for u in {f["usuario"] for f in filas_posts}:
+            top += sorted([f for f in filas_posts if f["usuario"] == u], key=lambda f: f["interaccion"], reverse=True)[:10]
+        escribir("instagram_top10.csv", top, ["usuario", "fecha", "tipo", "url", "texto", "likes", "comentarios",
+                                              "vistas", "interaccion", "tasa_interaccion_pct"])
+        if "comentarios" in pasos:
+            comentarios(top, args.top_comentarios, args.comentarios_por_post)
 
-    # 3. Comentarios de los 10 posts con más interacción por marca
-    top = []
-    for u in {f["usuario"] for f in filas_posts}:
-        top += sorted([f for f in filas_posts if f["usuario"] == u], key=lambda f: f["interaccion"], reverse=True)[:10]
-    escribir("instagram_top10.csv", top, ["usuario", "fecha", "tipo", "url", "texto", "likes", "comentarios",
-                                          "vistas", "interaccion", "tasa_interaccion_pct"])
-    comentarios(top, args.top_comentarios, args.comentarios_por_post)
-
-    # 4. TikTok (solo marcas con usuario en marcas.csv)
+    # 4. TikTok: los 30 videos más recientes de cada marca con usuario en marcas.csv
     tt = [m["tiktok"].lstrip("@") for m in marcas if m.get("tiktok")]
-    if tt:
-        vids = correr(A_TIKTOK, {"profiles": tt, "resultsPerPage": 30, "oldestPostDateUnified": desde,
-                                 "profileScrapeSections": ["videos"]}, 0.01 + 0.0045 * 30 * len(tt), "tiktok")
+    if "tiktok" in pasos and tt:
+        vids = correr(A_TIKTOK, {"profiles": tt, "resultsPerPage": 30, "profileScrapeSections": ["videos"],
+                                 "profileSorting": "latest", "excludePinnedPosts": False},
+                      0.01 + 0.0032 * 30 * len(tt), "tiktok")
         escribir("tiktok.csv", [{
             "usuario": g(v, "authorMeta.name"), "seguidores": g(v, "authorMeta.fans"), "fecha": g(v, "createTimeISO"),
             "url": g(v, "webVideoUrl"), "texto": (g(v, "text") or "").replace("\n", " "),
             "hashtags": " ".join(h.get("name", "") for h in (v.get("hashtags") or []) if isinstance(h, dict)),
             "likes": g(v, "diggCount"), "comentarios": g(v, "commentCount"), "vistas": g(v, "playCount"),
-            "compartidos": g(v, "shareCount"),
+            "compartidos": g(v, "shareCount"), "guardados": g(v, "collectCount"),
         } for v in vids], ["usuario", "seguidores", "fecha", "url", "texto", "hashtags", "likes", "comentarios",
-                           "vistas", "compartidos"])
-    else:
-        print("  TikTok: ninguna marca tiene usuario de TikTok en marcas.csv, se omite.")
+                           "vistas", "compartidos", "guardados"])
 
-    # 5. Anuncios Meta: todos los países, solo español, activos
-    urls_ads = []
-    for m in marcas:
-        if m.get("facebook_pagina"):
-            urls_ads.append({"url": m["facebook_pagina"]})
-        else:
-            q = urllib.parse.urlencode({"active_status": "active", "ad_type": "all", "country": "ALL",
-                                        "content_languages[0]": "es", "q": m.get("busqueda_anuncios") or m["nombre"],
-                                        "search_type": "keyword_exact_phrase", "media_type": "all"})
-            urls_ads.append({"url": f"https://www.facebook.com/ads/library/?{q}"})
-    ads = correr(A_ADS, {"startUrls": urls_ads, "resultsLimit": 20, "activeStatus": "active"},
-                 0.01 + 0.006 * 20 * len(urls_ads), "meta_anuncios")
-    escribir("meta_anuncios.csv", [{
-        "pagina": g(a, "pageName", "snapshot.page_name"), "id_anuncio": g(a, "adArchiveID", "adArchiveId"),
-        "activo": g(a, "isActive"), "inicio": g(a, "startDateFormatted", "startDate"),
-        "fin": g(a, "endDateFormatted", "endDate"),
-        "titulo": g(a, "snapshot.title", "snapshot.cards.0.title"),
-        "texto": (g(a, "snapshot.body.text") or "").replace("\n", " "),
-        "llamado": g(a, "snapshot.ctaText", "snapshot.cta_text"),
-        "destino": g(a, "snapshot.linkUrl", "snapshot.link_url"),
-        "plataformas": " ".join(g(a, "publisherPlatform") or []), "fuente": g(a, "url", "inputUrl"),
-    } for a in ads], ["pagina", "id_anuncio", "activo", "inicio", "fin", "titulo", "texto", "llamado", "destino",
-                      "plataformas", "fuente"])
+    # 5. Anuncios Meta: solo por página de Facebook (URL de página o de Biblioteca con view_all_page_id)
+    urls_ads = [{"url": m["facebook_pagina"]} for m in marcas if m.get("facebook_pagina")]
+    if "anuncios" in pasos and urls_ads:
+        ads = correr(A_ADS, {"startUrls": urls_ads, "resultsLimit": args.anuncios_por_pagina, "activeStatus": "active"},
+                     0.01 + 0.0059 * args.anuncios_por_pagina * len(urls_ads), "meta_anuncios")
+        hoy = datetime.now(timezone.utc)
+        filas_ads = []
+        for a in ads:
+            ini = g(a, "startDateFormatted")
+            dias = ""
+            if ini:
+                try:
+                    dias = (hoy - datetime.fromisoformat(ini.replace("Z", "+00:00"))).days
+                except ValueError:
+                    pass
+            filas_ads.append({
+                "pagina": g(a, "pageName", "snapshot.page_name"), "id_pagina": g(a, "pageID", "pageId"),
+                "id_anuncio": g(a, "adArchiveID", "adArchiveId"), "activo": g(a, "isActive"), "inicio": ini,
+                "dias_activo": dias, "mas_de_30_dias": dias != "" and dias > 30,
+                "variantes": g(a, "collationCount"),
+                "formato": g(a, "snapshot.displayFormat", "snapshot.display_format"),
+                "titulo": g(a, "snapshot.title", "snapshot.cards.0.title"),
+                "texto": (g(a, "snapshot.body.text", "snapshot.cards.0.body") or "").replace("\n", " "),
+                "llamado": g(a, "snapshot.ctaText", "snapshot.cta_text"),
+                "destino": g(a, "snapshot.linkUrl", "snapshot.link_url", "snapshot.cards.0.linkUrl"),
+                "plataformas": " ".join(g(a, "publisherPlatform") or []), "fuente": g(a, "inputUrl", "url"),
+            })
+        escribir("meta_anuncios.csv", filas_ads, ["pagina", "id_pagina", "id_anuncio", "activo", "inicio",
+                                                  "dias_activo", "mas_de_30_dias", "variantes", "formato", "titulo",
+                                                  "texto", "llamado", "destino", "plataformas", "fuente"])
 
     # 6. Páginas de venta (texto completo en datos/paginas_venta/)
-    carpeta = DATOS / "paginas_venta"
-    carpeta.mkdir(exist_ok=True)
-    filas_web = []
-    for m in marcas:
-        if not m.get("pagina_venta"):
-            continue
-        res = correr(A_WEB, {"query": m["pagina_venta"], "maxResults": 1, "outputFormats": ["markdown"]},
-                     0.05, f"web_{m['instagram']}")
-        md = (res[0].get("markdown") if res else "") or ""
-        archivo = carpeta / f"{re.sub(r'[^a-z0-9_]+', '_', m['instagram'].lower())}.md"
-        archivo.write_text(md, encoding="utf-8")
-        precios = sorted(set(re.findall(r"(?:US\$|USD|\$|CLP|MXN|€)\s?\d[\d.,]*", md)))[:15]
-        filas_web.append({"marca": m["nombre"], "url": m["pagina_venta"], "caracteres": len(md),
-                          "precios_detectados": " | ".join(precios), "archivo": archivo.name})
-    escribir("paginas_venta.csv", filas_web, ["marca", "url", "caracteres", "precios_detectados", "archivo"])
+    if "web" in pasos:
+        carpeta = DATOS / "paginas_venta"
+        carpeta.mkdir(exist_ok=True)
+        filas_web = []
+        for m in marcas:
+            if not m.get("pagina_venta"):
+                continue
+            res = correr(A_WEB, {"query": m["pagina_venta"], "maxResults": 1, "outputFormats": ["markdown"]},
+                         0.05, f"web_{m['instagram']}")
+            md = (res[0].get("markdown") if res else "") or ""
+            archivo = carpeta / f"{re.sub(r'[^a-z0-9_]+', '_', m['instagram'].lower())}.md"
+            archivo.write_text(md, encoding="utf-8")
+            precios = sorted(set(re.findall(r"(?:US\$|USD|\$|CLP|MXN|€)\s?\d[\d.,]*", md)))[:15]
+            filas_web.append({"marca": m["nombre"], "url": m["pagina_venta"], "caracteres": len(md),
+                              "precios_detectados": " | ".join(precios), "archivo": archivo.name})
+        escribir("paginas_venta.csv", filas_web, ["marca", "url", "caracteres", "precios_detectados", "archivo"])
 
-    total = 0.0
-    with (DATOS / "gastos.csv").open(encoding="utf-8") as f:
-        total = sum(float(r["costo_usd"]) for r in csv.DictReader(f))
-    print(f"Listo. Gasto acumulado registrado en datos/gastos.csv: {total:.3f} USD")
+
+def mas_comentarios(args):
+    """Comentarios extra de los reels con más vistas (los de 'cosas de casa' se eligen con --urls)."""
+    with (DATOS / "instagram_comentarios.csv").open(encoding="utf-8") as f:
+        ya = {r["post_url"].rstrip("/") for r in csv.DictReader(f)}
+    with (DATOS / "instagram_posts.csv").open(encoding="utf-8") as f:
+        posts = {r["url"].rstrip("/"): r for r in csv.DictReader(f)}
+    urls = [u.strip().rstrip("/") for u in args.urls.split(",") if u.strip()]
+    urls = [u for u in urls if u not in ya][: args.max_posts]
+    if not urls:
+        return
+    coms = correr(A_COMENT, {"directUrls": urls, "resultsLimit": args.comentarios_por_post,
+                             "includeNestedComments": False},
+                  0.01 + 0.0027 * args.comentarios_por_post * len(urls), "ig_comentarios_extra")
+    filas = []
+    for c in coms:
+        url = (g(c, "postUrl", "inputUrl") or "").rstrip("/")
+        filas.append({"marca": posts.get(url, {}).get("usuario", ""), "post_url": url,
+                      "usuario_comenta": g(c, "ownerUsername", "owner.username"), "fecha": g(c, "timestamp"),
+                      "texto": (g(c, "text") or "").replace("\n", " "), "likes": g(c, "likesCount")})
+    escribir("instagram_comentarios.csv", filas, ["marca", "post_url", "usuario_comenta", "fecha", "texto", "likes"])
 
 
 def main():
@@ -334,10 +379,22 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("descubrir")
     d.add_argument("--por-hashtag", type=int, default=50)
+    d.add_argument("--hashtags", default="", help="separados por coma (por defecto los 4 de LatAm)")
+    d.add_argument("--salida", default="candidatas.csv")
     a = sub.add_parser("analizar")
     a.add_argument("--marcas", default="", help="usuarios o nombres separados por coma (por defecto, todas)")
     a.add_argument("--posts", type=int, default=45, help="máximo de posts por marca en 90 días")
-    for p in (d, a):
+    a.add_argument("--pasos", default="", help="perfiles,posts,comentarios,tiktok,anuncios,web (por defecto todos)")
+    a.add_argument("--anuncios-por-pagina", type=int, default=10)
+    x = sub.add_parser("mas-comentarios", help="comentarios extra de posts dados (URLs separadas por coma)")
+    x.add_argument("--urls", required=True)
+    x.add_argument("--max-posts", type=int, default=6)
+    x.add_argument("--comentarios-por-post", type=int, default=25)
+    for p in (d, a, x):
+        p.add_argument("--anexar", action="store_true", help="agregar filas a los CSV existentes en vez de reemplazarlos")
+        p.add_argument("--techo-uso", type=float, default=None,
+                       help="uso mensual máximo de la cuenta (USD); se detiene antes de pasarlo")
+    for p in (d, a, x):
         p.add_argument("--presupuesto", type=float, default=5.0,
                        help="USD máximos para esta corrida (además del crédito restante de la cuenta)")
     c = sub.add_parser("comentarios", help="solo comentarios, a partir de datos/instagram_top10.csv")
@@ -347,9 +404,12 @@ def main():
     c.add_argument("--presupuesto", type=float, default=5.0)
     args = ap.parse_args()
     PRESUPUESTO["max"] = args.presupuesto
+    PRESUPUESTO["techo_uso"] = getattr(args, "techo_uso", None)
+    ANEXAR["on"] = getattr(args, "anexar", False)
     DATOS.mkdir(parents=True, exist_ok=True)
     try:
-        {"descubrir": descubrir, "analizar": analizar, "comentarios": solo_comentarios}[args.cmd](args)
+        {"descubrir": descubrir, "analizar": analizar, "comentarios": solo_comentarios,
+         "mas-comentarios": mas_comentarios}[args.cmd](args)
     except SinCredito as e:
         sys.exit(f"DETENIDO: {e}\nGastado en esta corrida: {PRESUPUESTO['gastado']:.3f} USD")
     print(f"Gastado en esta corrida: {PRESUPUESTO['gastado']:.3f} USD")

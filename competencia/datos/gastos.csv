@@ -10,3 +10,12 @@ fecha,paso,actor,run_id,estado,costo_usd
 2026-12-13T23:31:53+00:00,web_aprendeconmicaela,apify~rag-web-browser,aUDHV9zLbd5KDBqlg,SUCCEEDED,0.0041
 2026-12-13T23:32:03+00:00,web_chikihacks,apify~rag-web-browser,Ixjmfhm6NwvSsYdfM,SUCCEEDED,0.0041
 2026-12-13T23:33:52+00:00,ig_comentarios,apify~instagram-comment-scraper,fo7eC8Cv4woRwV17B,SUCCEEDED,0.5876
+2026-12-13T23:42:22+00:00,descubrir_candidatas_chile,apify~instagram-hashtag-scraper,5e8bIi54E4bSyzDho,SUCCEEDED,0.3900
+2026-12-13T23:43:10+00:00,vetting_chile,apify~instagram-profile-scraper,gBZ9rB1CiuMczUMR3,SUCCEEDED,0.0468
+2026-12-13T23:45:35+00:00,ig_perfiles,apify~instagram-profile-scraper,O2ikVeklZeZVJRHXc,SUCCEEDED,0.0130
+2026-12-13T23:46:26+00:00,ig_posts,apify~instagram-post-scraper,VGqDntIBaX8fz5kR3,SUCCEEDED,0.2997
+2026-12-13T23:47:07+00:00,ig_comentarios,apify~instagram-comment-scraper,2fvqhY42A5FNteEJW,SUCCEEDED,0.5512
+2026-12-13T23:48:17+00:00,meta_anuncios,apify~facebook-ads-scraper,6tSchn8YvU8qWwqV2,SUCCEEDED,0.0754
+2026-12-13T23:50:00+00:00,meta_anuncios,apify~facebook-ads-scraper,ScqoLP6TIUtpibqk3,SUCCEEDED,0.2900
+2026-12-13T23:50:48+00:00,tiktok,clockworks~tiktok-profile-scraper,BThQu7Q714NGfyOYD,SUCCEEDED,0.2700
+2026-12-13T23:51:54+00:00,ig_comentarios_extra_reels,apify~instagram-comment-scraper,fAXI8pdf2Vp00qJfX,SUCCEEDED,0.1846

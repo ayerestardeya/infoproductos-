@@ -44,3 +44,10 @@ oficial apify/instagram-comment-scraper; el usageTotalUsd de Apify se
 actualiza tarde (el costo se calcula con eventos cobrados x precio); buscar
 anuncios por palabra clave trae ruido, hay que usar la URL de la página de FB.
 Nicolás pide separar Chile/LatAm de España en los informes.
+
+## Lecciones corrida final competencia (13-dic-2026)
+- En Chile casi no hay vendedores de kits digitales 1–6 años: oportunidad, no error de búsqueda.
+- La red "Estimulación Temprana | Actividades" son afiliados de Hotmart (links con ?ap=), no una marca.
+- Para confirmar Chile sirven pistas locales (CESFAM, Lider/Acuenta, Flow).
+- Anuncios: filtrar SIEMPRE por page ID; enlaces facebook.com/share/... no resuelven.
+- Gasto corrida final: ~2,13 USD (uso cuenta 3,56 de 5).
