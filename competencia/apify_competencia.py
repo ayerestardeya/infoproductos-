@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Análisis de competencia Somos Prisma vía API de Apify.
+
+Uso (siempre a través de competencia/run.sh):
+  run.sh descubrir            -> busca marcas por hashtag, escribe datos/candidatas.csv
+  run.sh analizar [--marcas "a,b"] [--posts 45]
+                              -> perfiles, posts 90 días, comentarios top 10,
+                                 TikTok, anuncios Meta (español) y páginas de venta
+                                 de las marcas en marcas.csv
+
+El token se lee SOLO de la variable de entorno APIFY_TOKEN. Nunca se imprime
+ni se escribe en disco. Cada Actor corre con un tope de gasto (maxTotalChargeUsd).
+"""
+import argparse
+import csv
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+BASE = "https://api.apify.com/v2"
+RAIZ = Path(__file__).resolve().parent
+DATOS = RAIZ / "datos"
+MARCAS = RAIZ / "marcas.csv"
+HASHTAGS = ["actividadesparaniños", "estimulaciontemprana", "kitimprimible", "montessoriencasa"]
+DIAS = 90
+
+# Actors elegidos (ver informe.md, sección Metodología)
+A_HASHTAG = "apify~instagram-hashtag-scraper"
+A_PERFIL = "apify~instagram-profile-scraper"
+A_POSTS = "apify~instagram-post-scraper"
+A_COMENT = "apidojo~instagram-comments-scraper-api"
+A_TIKTOK = "clockworks~tiktok-profile-scraper"
+A_ADS = "apify~facebook-ads-scraper"
+A_WEB = "apify~rag-web-browser"
+
+
+def token():
+    t = os.environ.get("APIFY_TOKEN", "").strip()
+    if not t:
+        sys.exit("Falta la variable de entorno APIFY_TOKEN (no se guarda en el proyecto).")
+    return t
+
+
+def http(method, url, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Authorization", f"Bearer {token()}")
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read().decode() or "null")
+    except urllib.error.HTTPError as e:
+        # No se imprimen cabeceras (contienen el token), solo el cuerpo del error.
+        sys.exit(f"Error HTTP {e.code} en {url.split('?')[0]}: {e.read().decode()[:400]}")
+
+
+def correr(actor, entrada, tope_usd, etiqueta):
+    """Corre un Actor con tope de gasto, espera, devuelve los items del dataset."""
+    q = urllib.parse.urlencode({"maxTotalChargeUsd": f"{tope_usd:.2f}"})
+    run = http("POST", f"{BASE}/acts/{actor}/runs?{q}", entrada)["data"]
+    rid = run["id"]
+    print(f"  -> {etiqueta}: run {rid} (tope {tope_usd:.2f} USD)", flush=True)
+    while run["status"] in ("READY", "RUNNING"):
+        time.sleep(10)
+        run = http("GET", f"{BASE}/actor-runs/{rid}")["data"]
+    costo = run.get("usageTotalUsd") or 0
+    registrar_gasto(etiqueta, actor, rid, run["status"], costo)
+    print(f"     estado {run['status']}, costo {costo:.3f} USD", flush=True)
+    items, off = [], 0
+    while True:
+        lote = http("GET", f"{BASE}/datasets/{run['defaultDatasetId']}/items?clean=true&format=json&limit=1000&offset={off}")
+        items += lote
+        if len(lote) < 1000:
+            return items
+        off += 1000
+
+
+def registrar_gasto(etiqueta, actor, rid, estado, costo):
+    p = DATOS / "gastos.csv"
+    nuevo = not p.exists()
+    with p.open("a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if nuevo:
+            w.writerow(["fecha", "paso", "actor", "run_id", "estado", "costo_usd"])
+        w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), etiqueta, actor, rid, estado, f"{costo:.4f}"])
+
+
+def escribir(nombre, filas, columnas):
+    p = DATOS / nombre
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=columnas, extrasaction="ignore")
+        w.writeheader()
+        for fila in filas:
+            w.writerow({k: ("" if fila.get(k) is None else fila.get(k)) for k in columnas})
+    print(f"  guardado {p.relative_to(RAIZ.parent)} ({len(filas)} filas)")
+
+
+def g(d, *claves):
+    """Primer valor no vacío entre varias claves (los Actors varían nombres)."""
+    for c in claves:
+        cur = d
+        for parte in c.split("."):
+            cur = cur.get(parte) if isinstance(cur, dict) else None
+        if cur not in (None, "", []):
+            return cur
+    return None
+
+
+# ---------------------------------------------------------------- descubrir
+def descubrir(args):
+    items = correr(A_HASHTAG, {"hashtags": HASHTAGS, "resultsType": "posts", "resultsLimit": args.por_hashtag},
+                   0.60, "descubrir_hashtags")
+    cuentas = {}
+    for it in items:
+        u = g(it, "ownerUsername")
+        if not u:
+            continue
+        c = cuentas.setdefault(u, {"instagram": u, "nombre": g(it, "ownerFullName") or "", "posts_en_muestra": 0,
+                                    "likes_sum": 0, "comentarios_sum": 0, "hashtags": set(), "ejemplo_texto": "",
+                                    "ejemplo_url": ""})
+        c["posts_en_muestra"] += 1
+        c["likes_sum"] += g(it, "likesCount") or 0
+        c["comentarios_sum"] += g(it, "commentsCount") or 0
+        c["hashtags"].update(h.lower() for h in (it.get("hashtags") or []) if h.lower() in HASHTAGS)
+        if not c["ejemplo_texto"]:
+            c["ejemplo_texto"] = (g(it, "caption") or "")[:200].replace("\n", " ")
+            c["ejemplo_url"] = g(it, "url") or ""
+    filas = sorted(cuentas.values(), key=lambda c: (c["posts_en_muestra"], c["likes_sum"]), reverse=True)
+    for c in filas:
+        c["hashtags"] = " ".join(sorted(c["hashtags"]))
+    escribir("candidatas.csv", filas, ["instagram", "nombre", "posts_en_muestra", "likes_sum", "comentarios_sum",
+                                       "hashtags", "ejemplo_texto", "ejemplo_url"])
+
+
+# ---------------------------------------------------------------- analizar
+def leer_marcas(filtro):
+    with MARCAS.open(encoding="utf-8") as f:
+        marcas = [m for m in csv.DictReader(f) if m.get("instagram")]
+    if filtro:
+        quiero = {x.strip().lower() for x in filtro.split(",")}
+        marcas = [m for m in marcas if m["instagram"].lower() in quiero or m["nombre"].lower() in quiero]
+    if not marcas:
+        sys.exit("No hay marcas que analizar (revisa competencia/marcas.csv).")
+    return marcas
+
+
+def analizar(args):
+    marcas = leer_marcas(args.marcas)
+    n = len(marcas)
+    usuarios = [m["instagram"] for m in marcas]
+    desde = (datetime.now(timezone.utc) - timedelta(days=DIAS)).strftime("%Y-%m-%d")
+    print(f"Analizando {n} marcas desde {desde}: {', '.join(usuarios)}")
+
+    # 1. Perfiles
+    perf = correr(A_PERFIL, {"usernames": usuarios}, 0.01 + 0.003 * n, "ig_perfiles")
+    escribir("instagram_perfiles.csv", [{
+        "usuario": g(p, "username"), "nombre": g(p, "fullName"), "seguidores": g(p, "followersCount"),
+        "seguidos": g(p, "followsCount"), "posts_totales": g(p, "postsCount"), "bio": g(p, "biography"),
+        "link_bio": g(p, "externalUrl"), "verificada": g(p, "verified"), "categoria": g(p, "businessCategoryName"),
+    } for p in perf], ["usuario", "nombre", "seguidores", "seguidos", "posts_totales", "bio", "link_bio",
+                       "verificada", "categoria"])
+    seguidores = {str(g(p, "username")).lower(): g(p, "followersCount") or 0 for p in perf}
+
+    # 2. Posts y reels de los últimos 90 días
+    posts = correr(A_POSTS, {"username": usuarios, "resultsLimit": args.posts, "onlyPostsNewerThan": desde,
+                             "dataDetailLevel": "detailedData"}, 0.01 + 0.0028 * args.posts * n, "ig_posts")
+    filas_posts = []
+    for p in posts:
+        likes = g(p, "likesCount") or 0
+        likes = 0 if likes < 0 else likes  # -1 = likes ocultos
+        com = g(p, "commentsCount") or 0
+        u = (g(p, "ownerUsername") or "").lower()
+        filas_posts.append({
+            "usuario": u, "fecha": g(p, "timestamp"), "tipo": g(p, "productType", "type"), "url": g(p, "url"),
+            "texto": (g(p, "caption") or "").replace("\n", " "), "hashtags": " ".join(p.get("hashtags") or []),
+            "likes": likes, "comentarios": com, "vistas": g(p, "videoViewCount", "videoPlayCount"),
+            "interaccion": likes + com,
+            "tasa_interaccion_pct": round(100 * (likes + com) / seguidores[u], 2) if seguidores.get(u) else "",
+            "likes_ocultos": (g(p, "likesCount") or 0) < 0,
+        })
+    escribir("instagram_posts.csv", filas_posts, ["usuario", "fecha", "tipo", "url", "texto", "hashtags", "likes",
+                                                  "comentarios", "vistas", "interaccion", "tasa_interaccion_pct",
+                                                  "likes_ocultos"])
+
+    # 3. Comentarios de los 10 posts con más interacción por marca
+    top = []
+    for u in {f["usuario"] for f in filas_posts}:
+        top += sorted([f for f in filas_posts if f["usuario"] == u], key=lambda f: f["interaccion"], reverse=True)[:10]
+    escribir("instagram_top10.csv", top, ["usuario", "fecha", "tipo", "url", "texto", "likes", "comentarios",
+                                          "vistas", "interaccion", "tasa_interaccion_pct"])
+    urls_top = [f["url"] for f in top if f["url"] and f["comentarios"]]
+    if urls_top:
+        coms = correr(A_COMENT, {"startUrls": urls_top, "maxCommentsPerPost": 15},
+                      0.01 + 0.008 * len(urls_top), "ig_comentarios")
+        escribir("instagram_comentarios.csv", [{
+            "post_url": g(c, "postUrl", "inputUrl", "post.url"), "usuario_comenta": g(c, "user.username", "ownerUsername", "username"),
+            "fecha": g(c, "createdAt", "timestamp"), "texto": (g(c, "message", "text") or "").replace("\n", " "),
+            "likes": g(c, "likeCount", "likesCount"),
+        } for c in coms], ["post_url", "usuario_comenta", "fecha", "texto", "likes"])
+
+    # 4. TikTok (solo marcas con usuario en marcas.csv)
+    tt = [m["tiktok"].lstrip("@") for m in marcas if m.get("tiktok")]
+    if tt:
+        vids = correr(A_TIKTOK, {"profiles": tt, "resultsPerPage": 30, "oldestPostDateUnified": desde,
+                                 "profileScrapeSections": ["videos"]}, 0.01 + 0.0045 * 30 * len(tt), "tiktok")
+        escribir("tiktok.csv", [{
+            "usuario": g(v, "authorMeta.name"), "seguidores": g(v, "authorMeta.fans"), "fecha": g(v, "createTimeISO"),
+            "url": g(v, "webVideoUrl"), "texto": (g(v, "text") or "").replace("\n", " "),
+            "hashtags": " ".join(h.get("name", "") for h in (v.get("hashtags") or []) if isinstance(h, dict)),
+            "likes": g(v, "diggCount"), "comentarios": g(v, "commentCount"), "vistas": g(v, "playCount"),
+            "compartidos": g(v, "shareCount"),
+        } for v in vids], ["usuario", "seguidores", "fecha", "url", "texto", "hashtags", "likes", "comentarios",
+                           "vistas", "compartidos"])
+    else:
+        print("  TikTok: ninguna marca tiene usuario de TikTok en marcas.csv, se omite.")
+
+    # 5. Anuncios Meta: todos los países, solo español, activos
+    urls_ads = []
+    for m in marcas:
+        if m.get("facebook_pagina"):
+            urls_ads.append({"url": m["facebook_pagina"]})
+        else:
+            q = urllib.parse.urlencode({"active_status": "active", "ad_type": "all", "country": "ALL",
+                                        "content_languages[0]": "es", "q": m["nombre"],
+                                        "search_type": "keyword_exact_phrase", "media_type": "all"})
+            urls_ads.append({"url": f"https://www.facebook.com/ads/library/?{q}"})
+    ads = correr(A_ADS, {"startUrls": urls_ads, "resultsLimit": 20, "activeStatus": "active"},
+                 0.01 + 0.006 * 20 * len(urls_ads), "meta_anuncios")
+    escribir("meta_anuncios.csv", [{
+        "pagina": g(a, "pageName", "snapshot.page_name"), "id_anuncio": g(a, "adArchiveID", "adArchiveId"),
+        "activo": g(a, "isActive"), "inicio": g(a, "startDateFormatted", "startDate"),
+        "fin": g(a, "endDateFormatted", "endDate"),
+        "titulo": g(a, "snapshot.title", "snapshot.cards.0.title"),
+        "texto": (g(a, "snapshot.body.text") or "").replace("\n", " "),
+        "llamado": g(a, "snapshot.ctaText", "snapshot.cta_text"),
+        "destino": g(a, "snapshot.linkUrl", "snapshot.link_url"),
+        "plataformas": " ".join(g(a, "publisherPlatform") or []), "fuente": g(a, "url", "inputUrl"),
+    } for a in ads], ["pagina", "id_anuncio", "activo", "inicio", "fin", "titulo", "texto", "llamado", "destino",
+                      "plataformas", "fuente"])
+
+    # 6. Páginas de venta (texto completo en datos/paginas_venta/)
+    carpeta = DATOS / "paginas_venta"
+    carpeta.mkdir(exist_ok=True)
+    filas_web = []
+    for m in marcas:
+        if not m.get("pagina_venta"):
+            continue
+        res = correr(A_WEB, {"query": m["pagina_venta"], "maxResults": 1, "outputFormats": ["markdown"]},
+                     0.05, f"web_{m['instagram']}")
+        md = (res[0].get("markdown") if res else "") or ""
+        archivo = carpeta / f"{re.sub(r'[^a-z0-9_]+', '_', m['instagram'].lower())}.md"
+        archivo.write_text(md, encoding="utf-8")
+        precios = sorted(set(re.findall(r"(?:US\$|USD|\$|CLP|MXN|€)\s?\d[\d.,]*", md)))[:15]
+        filas_web.append({"marca": m["nombre"], "url": m["pagina_venta"], "caracteres": len(md),
+                          "precios_detectados": " | ".join(precios), "archivo": archivo.name})
+    escribir("paginas_venta.csv", filas_web, ["marca", "url", "caracteres", "precios_detectados", "archivo"])
+
+    total = 0.0
+    with (DATOS / "gastos.csv").open(encoding="utf-8") as f:
+        total = sum(float(r["costo_usd"]) for r in csv.DictReader(f))
+    print(f"Listo. Gasto acumulado registrado en datos/gastos.csv: {total:.3f} USD")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    d = sub.add_parser("descubrir")
+    d.add_argument("--por-hashtag", type=int, default=50)
+    a = sub.add_parser("analizar")
+    a.add_argument("--marcas", default="", help="usuarios o nombres separados por coma (por defecto, todas)")
+    a.add_argument("--posts", type=int, default=45, help="máximo de posts por marca en 90 días")
+    args = ap.parse_args()
+    DATOS.mkdir(parents=True, exist_ok=True)
+    {"descubrir": descubrir, "analizar": analizar}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

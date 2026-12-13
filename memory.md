@@ -27,3 +27,14 @@ proyecto) — se creó sin querer una vez al probarla. Se borró con
 confirmación explícita y se creó `tools/claude-usage/run.sh`, que fuerza 
 `CLAUDE_USAGE_DB` a una ruta dentro del proyecto. Usar siempre ese 
 wrapper, nunca `python cli.py` directo, para no romper el aislamiento.
+
+## Competencia Somos Prisma (dic 2026)
+Somos Prisma: marca chilena de kits de juegos/estimulación 1-6 años; 
+primer producto kit digital "Verano con calma". Criterio: fácil, 
+concreto, rápido. Análisis de competencia vía Apify en `competencia/` 
+(`run.sh descubrir|analizar`). Reglas de Nicolás: token SOLO en la 
+variable de entorno APIFY_TOKEN (nunca en archivos ni en pantalla); 
+anuncios Meta de todos los países pero solo en español; tope de 5 USD 
+por análisis; primero hacer una corrida chica (5 marcas) para validar; 
+antes de analizar marcas descubiertas por hashtag, mostrarle la lista para 
+que elija.
