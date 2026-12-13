@@ -61,8 +61,31 @@ def http(method, url, body=None):
         sys.exit(f"Error HTTP {e.code} en {url.split('?')[0]}: {e.read().decode()[:400]}")
 
 
+PRESUPUESTO = {"max": 5.0, "gastado": 0.0}
+
+
+def credito_restante():
+    """Crédito del ciclo mensual que queda en la cuenta (plan gratis incluido)."""
+    d = http("GET", f"{BASE}/users/me/limits")["data"]
+    maximo = d["limits"]["maxMonthlyUsageUsd"]
+    usado = d["current"]["monthlyUsageUsd"]
+    return maximo - usado, maximo, usado
+
+
+class SinCredito(Exception):
+    pass
+
+
 def correr(actor, entrada, tope_usd, etiqueta):
-    """Corre un Actor con tope de gasto, espera, devuelve los items del dataset."""
+    """Corre un Actor con tope de gasto, espera, devuelve los items del dataset.
+    Antes revisa el crédito restante y el presupuesto de esta corrida."""
+    queda, maximo, usado = credito_restante()
+    resto_pres = PRESUPUESTO["max"] - PRESUPUESTO["gastado"]
+    print(f"  [crédito] usado {usado:.3f} de {maximo:.2f} USD este ciclo, quedan {queda:.3f}; "
+          f"presupuesto de esta corrida restante {resto_pres:.3f}", flush=True)
+    if tope_usd > queda or tope_usd > resto_pres:
+        raise SinCredito(f"{etiqueta}: necesita hasta {tope_usd:.3f} USD y no alcanza "
+                         f"(crédito {queda:.3f}, presupuesto {resto_pres:.3f}). Me detengo.")
     q = urllib.parse.urlencode({"maxTotalChargeUsd": f"{tope_usd:.2f}"})
     run = http("POST", f"{BASE}/acts/{actor}/runs?{q}", entrada)["data"]
     rid = run["id"]
@@ -71,6 +94,7 @@ def correr(actor, entrada, tope_usd, etiqueta):
         time.sleep(10)
         run = http("GET", f"{BASE}/actor-runs/{rid}")["data"]
     costo = run.get("usageTotalUsd") or 0
+    PRESUPUESTO["gastado"] += costo
     registrar_gasto(etiqueta, actor, rid, run["status"], costo)
     print(f"     estado {run['status']}, costo {costo:.3f} USD", flush=True)
     items, off = [], 0
@@ -276,9 +300,17 @@ def main():
     a = sub.add_parser("analizar")
     a.add_argument("--marcas", default="", help="usuarios o nombres separados por coma (por defecto, todas)")
     a.add_argument("--posts", type=int, default=45, help="máximo de posts por marca en 90 días")
+    for p in (d, a):
+        p.add_argument("--presupuesto", type=float, default=5.0,
+                       help="USD máximos para esta corrida (además del crédito restante de la cuenta)")
     args = ap.parse_args()
+    PRESUPUESTO["max"] = args.presupuesto
     DATOS.mkdir(parents=True, exist_ok=True)
-    {"descubrir": descubrir, "analizar": analizar}[args.cmd](args)
+    try:
+        {"descubrir": descubrir, "analizar": analizar}[args.cmd](args)
+    except SinCredito as e:
+        sys.exit(f"DETENIDO: {e}\nGastado en esta corrida: {PRESUPUESTO['gastado']:.3f} USD")
+    print(f"Gastado en esta corrida: {PRESUPUESTO['gastado']:.3f} USD")
 
 
 if __name__ == "__main__":
