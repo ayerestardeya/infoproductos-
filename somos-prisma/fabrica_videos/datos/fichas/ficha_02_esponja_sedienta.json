@@ -1,0 +1,31 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_02_esponja_sedienta",
+  "version": 1,
+  "_fuente": "Drive 4_Motor motor v4 content/verano_con_calma/video_dia2_esponja_sedienta.md + docs/fichas_01_03_referencia_kit_v3.md",
+  "numero": 2,
+  "nombre": "Esponja sedienta",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "esponja",
+  "paraque": "Jugar con calma y atención, apretando una esponja con agua.",
+  "materiales": [
+    { "clave": "recipientes", "texto": "2 pocillos de plástico" },
+    { "clave": "esponja", "texto": "Esponja nueva, sin lado verde" },
+    { "clave": "agua", "texto": "Poca agua (2 o 3 cm)" },
+    { "clave": "bandeja", "texto": "Bandeja y toalla" }
+  ],
+  "cuidados": [
+    ["Un adulto al lado, siempre.", "Nada de vidrio.", "Esponja entera: sin trozos que vayan a la boca."],
+    ["Al terminar, vacía los pocillos.", "Seca el piso.", "Lejos de enchufes y aparatos eléctricos."]
+  ],
+  "pasos": [
+    { "anim": "esponja_estacion", "titulo": "Armen la estación", "texto": "Un pocillo con poca agua y otro vacío." },
+    { "anim": "esponja_sed", "titulo": "La esponja tiene sed", "texto": "Húndela tú; después, tu peque." },
+    { "anim": "esponja_apretar", "titulo": "Aprieta y pasa", "texto": "Con las dos manos, hasta pasar el agua." },
+    { "anim": "esponja_secar", "titulo": "Sequen juntos", "texto": "Vacíen los pocillos y sequen todo." }
+  ],
+  "frase": "La esponja tiene sed. ¿Le damos agua?",
+  "cierre": ["{producto}", "15 juegos · Preventa {preventa}"],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

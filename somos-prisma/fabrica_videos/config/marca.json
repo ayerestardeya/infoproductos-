@@ -1,0 +1,26 @@
+{
+  "_nota": "Datos fijos de Somos Prisma. Los videos leen precios y fechas SOLO de aquí (tokens {precio_lanzamiento} etc.). No cambiar sin Nicolás.",
+  "marca": "Somos Prisma",
+  "eslogan": "Pequeñas ideas para grandes días",
+  "producto": "Verano con calma",
+  "preventa": "4 de enero",
+  "precio_lanzamiento": "7.990 CLP",
+  "precio_despues": "8.990 CLP",
+  "precio_extra": "3.490 CLP",
+  "extra_nombre": "Días difíciles",
+  "regalo": "Calendario de verano",
+  "cta": "Comenta CALMA",
+  "sello": "Sin probar en casa todavía",
+  "precios_validos": ["7.990", "8.990", "3.490"],
+  "colores": { "vainilla": "#FFF8E9", "vainilla_logo": "#FDF6E9", "amarillo": "#F5B92E", "bosque": "#263D36", "naranjo": "#F07A43", "menta": "#8BB5A1" },
+  "palabras_prohibidas": [
+    "probado", "probada", "probados", "probadas", "lo probamos", "pataleta", "pataletas",
+    "terapia", "terapéutic", "diagnóstic", "trastorno", "TEA", "TDAH", "regulación emocional",
+    "neuro", "síntoma", "tratamiento", "estimulación temprana", "garantizado", "100%"
+  ],
+  "formatos": {
+    "9x16": { "ancho": 1080, "alto": 1920, "zona": { "arriba": 250, "abajo": 1500, "izq": 60, "der": 1020 } },
+    "1x1":  { "ancho": 1080, "alto": 1080, "zona": { "arriba": 50,  "abajo": 1030, "izq": 50, "der": 1030 } }
+  },
+  "limites": { "duracion_min": 15, "duracion_max": 45, "peso_max_mb": 7, "letra_min_px": 40 }
+}

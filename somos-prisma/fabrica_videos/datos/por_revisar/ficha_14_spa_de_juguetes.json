@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_14_spa_de_juguetes",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_14_spa_de_juguetes_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 14,
+  "nombre": "Spa de juguetes",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:recipientes",
+  "paraque": "Jugar con agua cuidando a los juguetes, con calma.",
+  "materiales": [
+    {
+      "clave": "recipientes",
+      "texto": "1 fuente de plástico con agua tibia",
+      "_original": "1 fuente de plástico con agua tibia (2 o 3 cm, no más)"
+    },
+    {
+      "clave": "generico",
+      "texto": "Jabón suave",
+      "_original": "Jabón suave (unas gotas de jabón líquido para manos)"
+    },
+    {
+      "clave": "pincel",
+      "texto": "1 cepillo de dientes viejo y limpio",
+      "_original": "1 cepillo de dientes viejo y limpio"
+    },
+    {
+      "clave": "bandeja",
+      "texto": "2 toallas",
+      "_original": "2 toallas: una bajo la fuente y otra para secar"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto al lado todo el tiempo",
+      "Agua tibia y poca: 2 o 3 cm.",
+      "Jabón suave, lejos de los ojos."
+    ],
+    [
+      "Solo juguetes de plástico grandes que se…",
+      "El jabón",
+      "Seca el piso durante y al final para que…"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Armen el spa",
+      "texto": "Pon una toalla en el piso o la mesa y encima la…",
+      "_original": "**Armen el spa.** Pon una toalla en el piso o la mesa y encima la fuente. Echa el agua tibia y unas gotas de jabón."
+    },
+    {
+      "anim": "",
+      "titulo": "Bañen a los juguetes",
+      "texto": "Tu peque mete un juguete de plástico en la…",
+      "_original": "**Bañen a los juguetes.** Tu peque mete un juguete de plástico en la fuente. Lo lava con las manos y lo cepilla suavecito."
+    },
+    {
+      "anim": "",
+      "titulo": "Enjuaguen y sequen",
+      "texto": "Pasan cada juguete por agua limpia",
+      "_original": "**Enjuaguen y sequen.** Pasan cada juguete por agua limpia, sin jabón, y lo secan con la toalla. Vayan haciendo fila de juguetes limpios."
+    },
+    {
+      "anim": "",
+      "titulo": "Cierren el spa",
+      "texto": "Vacía la fuente y seca el piso y la mesa juntos.",
+      "_original": "**Cierren el spa.** Vacía la fuente y seca el piso y la mesa juntos."
+    }
+  ],
+  "frase": "Todos quedaron limpios.",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

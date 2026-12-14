@@ -1,0 +1,78 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_09_calcetines_perdidos",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_09_calcetines_perdidos_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 9,
+  "nombre": "Calcetines perdidos",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:caja",
+  "paraque": "Un juego sin ensuciar: encontrar el par de cada calcetín.",
+  "materiales": [
+    {
+      "clave": "generico",
+      "texto": "6 a 8 calcetines limpios",
+      "_original": "6 a 8 calcetines limpios, de distintos colores o dibujos (de 3 o 4 pares)"
+    },
+    {
+      "clave": "caja",
+      "texto": "1 canasto o caja",
+      "_original": "1 canasto o caja"
+    },
+    {
+      "clave": "alfombra",
+      "texto": "1 manta o alfombra para el piso",
+      "_original": "1 manta o alfombra para el piso"
+    },
+    {
+      "clave": "generico",
+      "texto": "1 mesa baja",
+      "_original": "1 mesa baja (opcional)"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "El juego se hace sentado o caminando despacio.",
+      "Calcetines limpios y sin hoyos."
+    ],
+    [
+      "Juega en una alfombra o manta",
+      "No uses calcetines con pompones o piezas…"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Esparce los calcetines",
+      "texto": "Desordena los calcetines sobre la manta o la…",
+      "_original": "**Esparce los calcetines.** Desordena los calcetines sobre la manta o la alfombra, sin mezclar los pares."
+    },
+    {
+      "anim": "",
+      "titulo": "Busquen a los perdidos",
+      "texto": "Muéstrale un calcetín y pregúntale dónde está…",
+      "_original": "**Busquen a los perdidos.** Muéstrale un calcetín y pregúntale dónde está su pareja. Tu peque lo busca entre los demás."
+    },
+    {
+      "anim": "",
+      "titulo": "Hagan los pares",
+      "texto": "Cuando encuentra uno, lo junta con su pareja.",
+      "_original": "**Hagan los pares.** Cuando encuentra uno, lo junta con su pareja. Cuenten cuántos pares hay."
+    },
+    {
+      "anim": "",
+      "titulo": "Guarden los pares",
+      "texto": "Cada par va al canasto.",
+      "_original": "**Guarden los pares.** Cada par va al canasto. Cuando terminen, el canasto queda lleno."
+    }
+  ],
+  "frase": "¡Los encontramos!",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

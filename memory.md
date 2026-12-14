@@ -32,3 +32,15 @@ wrapper, nunca `python cli.py` directo, para no romper el aislamiento.
 - Carpeta `somos-prisma/` creada (no existía): CLAUDE.md con reglas, `docs/` (referencias) y `entregas/` (todo _BORRADOR).
 - El kit v3 NO está en la rama amazing-babbage (solo el informe de competencia); vive en Drive "Somos Prisma". La lista real de 15 actividades no se encontró: fichas 4-15 son propuesta.
 - Las páginas oficiales de Mercado Pago, Flow, Hotmart y Payku no se pueden abrir desde la red de la sesión: las comisiones quedaron por confirmar.
+
+## 2026-12-14 — Fábrica de videos Somos Prisma (HyperFrames)
+- `somos-prisma/fabrica_videos/`: HyperFrames 0.10.43 (npm, local, sin cuenta) + ffmpeg. Un JSON por video →
+  `node fabricar.mjs <json>` → MP4 9:16 y 1:1 `_BORRADOR` en `salida/`. Guía: `fabrica_videos/LEEME.md`.
+- HyperFrames pide Node ≥ 22.19. GSAP se usa local (el CDN jsdelivr no está permitido en el contenedor).
+- Patrón que funciona: una línea de tiempo GSAP pausada en `window.__timelines.root` con un tween "proxy"
+  cuyo onUpdate redibuja todo desde t (cuadros deterministas, sirve con workers en paralelo).
+- Precios solo como tokens desde `config/marca.json`; la fábrica rechaza cualquier otro precio y las palabras prohibidas.
+- Drive "Somos Prisma": logo oficial en 1_Marca (`logo_oficial_somos_prisma_APROBADO.png`); motor v4 (zip) en 4_Motor
+  trae dibujos/animaciones de los videos de ficha v2. Ojo: el motor dice "se escribe pataletas", pero manda la regla
+  nueva (somos-prisma/CLAUDE.md y Nicolás): sin "pataleta".
+- Voz en off: no se agregó TTS (sin voz chilena gratis/local). Música: original generada por código (numpy), nadie la ha escuchado.

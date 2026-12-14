@@ -1,0 +1,16 @@
+{
+  "tipo": "oferta",
+  "slug": "oferta_01_preventa",
+  "version": 1,
+  "_nota": "Precios y fechas como tokens: salen de config/marca.json. No escribir números de precio aquí.",
+  "escenas": [
+    { "tipo": "titulo", "dur": 3.4, "etiqueta": "Preventa {preventa}", "lineas": ["{producto}", "Kit digital de 15 juegos"], "dibujo": "tres" },
+    { "tipo": "lista", "dur": 4.6, "etiqueta": "Qué trae", "lineas": ["15 juegos de unos 10 minutos", "Con cosas que ya tienes en casa", "Peques de 3 a 6 años", "PDF: en el celular o impreso"] },
+    { "tipo": "precio", "dur": 4.8, "etiqueta": "Precio de lanzamiento", "precio": "{precio_lanzamiento}", "lineas": ["+ {regalo} de regalo"] },
+    { "tipo": "precio", "dur": 3.4, "etiqueta": "Después del lanzamiento", "precio": "{precio_despues}", "chico": true, "color": "menta" },
+    { "tipo": "precio", "dur": 4.4, "etiqueta": "Extra opcional", "antes": "\"{extra_nombre}\"", "precio": "{precio_extra}", "chico": true, "lineas": ["Solo al comprar el kit"] },
+    { "tipo": "honesto", "dur": 3.4, "lineas": ["Los juegos aún no pasan por nuestra casa.", "Te lo decimos de frente."] },
+    { "tipo": "cierre", "dur": 3.6, "lineas": ["Preventa: {preventa}", "{cta}"] }
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

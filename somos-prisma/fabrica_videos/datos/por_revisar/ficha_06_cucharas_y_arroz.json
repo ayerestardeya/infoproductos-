@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_06_cucharas_y_arroz",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_06_cucharas_y_arroz_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 6,
+  "nombre": "Cucharas y arroz",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:recipientes",
+  "paraque": "Un juego tranquilo para pasar arroz de un pocillo a otro con una cuchara.",
+  "materiales": [
+    {
+      "clave": "generico",
+      "texto": "2 tazas de arroz crudo",
+      "_original": "2 tazas de arroz crudo"
+    },
+    {
+      "clave": "recipientes",
+      "texto": "2 pocillos de plástico",
+      "_original": "2 pocillos de plástico"
+    },
+    {
+      "clave": "generico",
+      "texto": "1 o 2 cucharas soperas",
+      "_original": "1 o 2 cucharas soperas"
+    },
+    {
+      "clave": "bandeja",
+      "texto": "1 bandeja con borde",
+      "_original": "1 bandeja con borde"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo",
+      "El arroz crudo no va a la boca",
+      "Usa siempre la bandeja con borde"
+    ],
+    [
+      "Si cae arroz al piso",
+      "Cucharas y pocillos de plástico",
+      "Si tu peque tiene alguna alergia al arroz"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Arma la estación",
+      "texto": "Pon la bandeja en una mesa baja o en el piso.",
+      "_original": "**Arma la estación.** Pon la bandeja en una mesa baja o en el piso. Echa el arroz en un pocillo y deja el otro vacío."
+    },
+    {
+      "anim": "",
+      "titulo": "Muéstrale cómo",
+      "texto": "Saca una cucharada de arroz y pásala al otro…",
+      "_original": "**Muéstrale cómo.** Saca una cucharada de arroz y pásala al otro pocillo, con calma. Después te toca a ti, y luego a tu peque."
+    },
+    {
+      "anim": "",
+      "titulo": "Pasen y pasen",
+      "texto": "Tu peque pasa el arroz de un pocillo a otro.",
+      "_original": "**Pasen y pasen.** Tu peque pasa el arroz de un pocillo a otro. Si se cae arroz en la bandeja, también se recoge con la cuchara."
+    },
+    {
+      "anim": "",
+      "titulo": "Guarden el arroz",
+      "texto": "Cuando se cansen",
+      "_original": "**Guarden el arroz.** Cuando se cansen, vuelven a echar el arroz al pocillo y lo guardan. Con la cuchara o con la mano, se recoge todo lo de la bandeja."
+    }
+  ],
+  "frase": "Poco a poco, tú puedes.",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

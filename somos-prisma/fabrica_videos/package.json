@@ -1,0 +1,23 @@
+{
+  "name": "fabrica-videos-somos-prisma",
+  "version": "1.0.0",
+  "description": "Fábrica de videos Verano con calma (HyperFrames + ffmpeg)",
+  "scripts": {
+    "video": "node fabricar.mjs",
+    "todos": "node fabricar.mjs todos",
+    "importar": "node importar_fichas.mjs",
+    "musica": "python3 audio/generar_musica.py",
+    "doctor": "hyperframes doctor"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.43"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  }
+}

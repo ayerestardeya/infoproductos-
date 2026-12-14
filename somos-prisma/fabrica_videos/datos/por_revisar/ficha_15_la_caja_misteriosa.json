@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_15_la_caja_misteriosa",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_15_la_caja_misteriosa_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 15,
+  "nombre": "La caja misteriosa",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:caja",
+  "paraque": "Adivinar objetos con las manos, tranquilos y sin ensuciar.",
+  "materiales": [
+    {
+      "clave": "caja",
+      "texto": "1 caja de zapatos con una tapa con un…",
+      "_original": "1 caja de zapatos con una tapa con un hoyo, o una bolsa de tela"
+    },
+    {
+      "clave": "esponja",
+      "texto": "5 objetos seguros que tú eliges",
+      "_original": "5 objetos seguros que tú eliges (una cuchara de madera, un calcetín, una esponja lisa, una pelota blanda, una taza de plástico)"
+    },
+    {
+      "clave": "bandeja",
+      "texto": "Un paño para tapar la caja",
+      "_original": "Un paño para tapar la caja"
+    },
+    {
+      "clave": "generico",
+      "texto": "Un lugar cómodo, sentados",
+      "_original": "Un lugar cómodo, sentados"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "Tú eliges los objetos",
+      "Nada de piezas chicas"
+    ],
+    [
+      "La mano entra, nunca la cabeza.",
+      "Los objetos no van a la boca.",
+      "Revisa la caja antes"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Prepara la caja",
+      "texto": "Sin que tu peque mire",
+      "_original": "**Prepara la caja.** Sin que tu peque mire, elige 5 objetos y mételos en la caja. Ciérrala o cúbrela con el paño."
+    },
+    {
+      "anim": "",
+      "titulo": "Mete la mano",
+      "texto": "Tu peque mete la mano por el hoyo y toca un…",
+      "_original": "**Mete la mano.** Tu peque mete la mano por el hoyo y toca un objeto sin sacarlo. Pregúntale: \"¿Es duro o blando? ¿Es liso?\""
+    },
+    {
+      "anim": "",
+      "titulo": "Adivina",
+      "texto": "Tu peque dice qué cree que es.",
+      "_original": "**Adivina.** Tu peque dice qué cree que es. Después lo saca y lo muestran. ¡Aplausos!"
+    },
+    {
+      "anim": "",
+      "titulo": "Cambien de lugar",
+      "texto": "Ahora tu peque esconde objetos y tú adivinas.",
+      "_original": "**Cambien de lugar.** Ahora tu peque esconde objetos y tú adivinas. Al final, guarden cada objeto en su lugar."
+    }
+  ],
+  "frase": "¡Adivinaste con las manos!",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

@@ -1,0 +1,16 @@
+{
+  "tipo": "gancho",
+  "slug": "gancho_NN_tema",
+  "version": 1,
+  "_ayuda": "Copia a datos/ganchos/gancho_NN_tema.json. 'gancho': 2 o 3 líneas que se leen en los primeros 3 s (la última va destacada). 'ideas': 2 a 4 juegos con una animación existente (tormenta_llover, esponja_apretar, semaforo_jugar...). Tokens disponibles: {producto} {preventa} {cta} {precio_lanzamiento} {precio_despues} {precio_extra} {extra_nombre} {regalo}. Nunca escribas un precio a mano.",
+  "gancho": ["Línea 1", "Línea 2", "Línea destacada"],
+  "dibujo": "tres",
+  "titulo_ideas": "Idea",
+  "ideas": [
+    { "nombre": "Tormenta de papel", "texto": "Arrugar, lanzar y guardar.", "anim": "tormenta_llover" },
+    { "nombre": "Esponja sedienta", "texto": "Pasar agua apretando.", "anim": "esponja_apretar" }
+  ],
+  "kit": ["15 juegos de unos 10 minutos", "Con cosas que ya tienes en casa", "Para peques de 3 a 6 años"],
+  "cierre": ["Preventa: {preventa}", "{cta}"],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

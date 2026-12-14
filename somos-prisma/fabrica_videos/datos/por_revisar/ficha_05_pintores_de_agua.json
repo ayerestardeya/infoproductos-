@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_05_pintores_de_agua",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_05_pintores_de_agua_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 5,
+  "nombre": "Pintores de agua",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:pincel",
+  "paraque": "Pintar sin ensuciar y mirar cómo los dibujos aparecen y se van.",
+  "materiales": [
+    {
+      "clave": "pincel",
+      "texto": "1 o 2 brochas o pinceles gruesos",
+      "_original": "1 o 2 brochas o pinceles gruesos"
+    },
+    {
+      "clave": "recipientes",
+      "texto": "1 vaso o pocillo de plástico con media…",
+      "_original": "1 vaso o pocillo de plástico con media taza de agua"
+    },
+    {
+      "clave": "generico",
+      "texto": "Un muro",
+      "_original": "Un muro, un piso de cemento o terraza que se pueda mojar"
+    },
+    {
+      "clave": "bandeja",
+      "texto": "1 paño o toalla",
+      "_original": "1 paño o toalla"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "Solo agua.",
+      "Si juegan en el patio"
+    ],
+    [
+      "El agua no se toma",
+      "Vaso de plástico, nada de vidrio.",
+      "Si el piso se moja y resbala"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Elige tu lienzo",
+      "texto": "Busca un muro o piso de cemento limpio.",
+      "_original": "**Elige tu lienzo.** Busca un muro o piso de cemento limpio. Si es al sol, mejor temprano en la mañana o al final de la tarde."
+    },
+    {
+      "anim": "",
+      "titulo": "Moja la brocha",
+      "texto": "Muéstrale cómo se moja la brocha en el vaso y…",
+      "_original": "**Moja la brocha.** Muéstrale cómo se moja la brocha en el vaso y se pinta con ella. El agua deja un dibujo oscuro."
+    },
+    {
+      "anim": "",
+      "titulo": "¡A pintar!",
+      "texto": "Tu peque hace líneas",
+      "_original": "**¡A pintar!** Tu peque hace líneas, círculos, caminos o lo que quiera. Tú puedes dibujar una casa o un sol y que él o ella lo termine."
+    },
+    {
+      "anim": "",
+      "titulo": "Mira cómo se va",
+      "texto": "Cuando el sol seca el agua",
+      "_original": "**Mira cómo se va.** Cuando el sol seca el agua, el dibujo desaparece. Digan chao al dibujo y pinten otro."
+    }
+  ],
+  "frase": "Pintar y soltar.",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

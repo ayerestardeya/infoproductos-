@@ -1,0 +1,155 @@
+/* Estilos de la fábrica de videos · identidad "Manos al juego" v1.0 (Somos Prisma).
+   Base: templates/video.css del motor v4. Dos formatos: .f9x16 (1080x1920) y .f1x1 (1080x1080).
+   Texto siempre en bosque. Naranjo solo en detalles. Todo el texto vive dentro de .zona (zona segura). */
+@font-face { font-family: "Fredoka"; src: url("assets/fonts/static/Fredoka-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/static/DMSans-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/static/DMSans-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/static/DMSans-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "DM Sans"; src: url("assets/fonts/static/DMSans-Bold.ttf") format("truetype"); font-weight: 700; }
+:root { --vainilla-logo:#FDF6E9; --vainilla:#FFF8E9; --amarillo:#F5B92E; --bosque:#263D36; --naranjo:#F07A43; --menta:#8BB5A1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; background: var(--vainilla); }
+body { font-family: "DM Sans", sans-serif; color: var(--bosque); }
+.f9x16, .f9x16 #root { width: 1080px; height: 1920px; }
+.f1x1, .f1x1 #root { width: 1080px; height: 1080px; }
+h1, h2 { font-family: "Fredoka"; font-weight: 600; line-height: 1.05; }
+ul { list-style: none; }
+.precarga { position: absolute; left: -9999px; top: 0; }
+.dibujo { width: 100%; height: 100%; display: block; overflow: visible; }
+.cuadro { position: absolute; inset: 0; background: var(--vainilla); overflow: hidden; }
+
+/* Tamaños por formato */
+.f9x16 { --zt: 250px; --zh: 1250px; --zl: 60px; --zw: 960px;
+  --cab: 40px; --cab-alto: 190px; --eti: 54px; --h1: 124px; --chip: 50px; --grande: 86px; --mat: 54px; --cuid: 56px;
+  --paso-h: 76px; --paso-t: 54px; --frase: 100px; --cierre: 92px; --cierre-chico: 56px; --gancho: 92px; --kit: 62px; --precio: 190px; --nota: 56px; }
+.f1x1 { --zt: 50px; --zh: 980px; --zl: 50px; --zw: 980px;
+  --cab: 40px; --cab-alto: 160px; --eti: 46px; --h1: 104px; --chip: 44px; --grande: 72px; --mat: 46px; --cuid: 46px;
+  --paso-h: 62px; --paso-t: 44px; --frase: 84px; --cierre: 76px; --cierre-chico: 48px; --gancho: 78px; --kit: 52px; --precio: 150px; --nota: 46px; }
+
+.zona { position: absolute; top: var(--zt); left: var(--zl); width: var(--zw); height: var(--zh); }
+.escena { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.txt { color: var(--bosque); }
+
+/* Cabecera persistente + sello */
+.cabecera { position: absolute; left: 0; top: 4px; font-family: "Fredoka"; font-weight: 600; font-size: var(--cab); line-height: 1.1; max-width: 640px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f1x1 .esc-paraque, .esc-materiales, .esc-cuidados, .esc-paso, .esc-frase { padding-top: var(--cab-alto); }
+.esc-idea { padding-top: 96px; }
+
+.etiqueta { align-self: flex-start; font-family: "Fredoka"; font-weight: 600; font-size: var(--eti); line-height: 1.1; padding: 14px 38px 16px; position: relative; z-index: 2; }
+.etiqueta small { font-size: max(.74em, 40px); }
+.mancha-fondo { position: absolute; z-index: 0; pointer-events: none; }
+.mancha-fondo svg, .mancha-fondo .mancha { width: 100%; height: 100%; display: block; }
+
+/* ---------- Ficha ---------- */
+.esc-portada { align-items: center; text-align: center; justify-content: center; }
+.esc-portada .mancha-fondo { left: -60px; right: -60px; top: 14%; height: 46%; }
+.esc-portada > div:first-of-type + div .etiqueta, .esc-portada .etiqueta { align-self: center; }
+.esc-portada h1 { position: relative; z-index: 1; font-size: var(--h1); margin: 40px 0 0; max-width: 940px; }
+.chips { position: relative; z-index: 1; display: flex; gap: 22px; margin-top: 36px; justify-content: center; }
+.chip { background: #FFFFFF; border: 5px solid var(--bosque); border-radius: 60px; font-weight: 700; font-size: var(--chip); padding: 8px 32px; line-height: 1.15; white-space: nowrap; }
+.portada-dib { position: relative; z-index: 1; width: 330px; height: 264px; margin-top: 40px; flex: 0 0 auto; }
+.f1x1 .portada-dib { width: 220px; height: 176px; margin-top: 22px; }
+.esc-paraque .grande { font-family: "Fredoka"; font-weight: 600; font-size: var(--grande); line-height: 1.12; margin-top: 44px; }
+.paraque-dib { width: 400px; height: 320px; align-self: center; margin-top: auto; }
+.f1x1 .paraque-dib { width: 300px; height: 240px; }
+
+.mat-lista { margin-top: 30px; display: flex; flex-direction: column; flex: 1; justify-content: space-evenly; }
+.mat-lista li { display: grid; grid-template-columns: 190px 1fr; gap: 30px; align-items: center; }
+.f1x1 .mat-lista li { grid-template-columns: 150px 1fr; }
+.mat-dib { width: 190px; height: 152px; }
+.f1x1 .mat-dib { width: 150px; height: 120px; }
+.mat-lista span { font-size: var(--mat); font-weight: 600; line-height: 1.12; }
+.f1x1 .mat-lista.n4 li .mat-dib { width: 125px; height: 100px; } .f1x1 .mat-lista.n4 li { grid-template-columns: 125px 1fr; }
+
+.cuid-caja { margin-top: -8px; background: #FFFFFF; border: 6px solid var(--bosque); border-radius: 36px; padding: 50px 46px 22px; }
+.f1x1 .cuid-caja { padding: 40px 40px 10px; }
+.cuid-caja li { position: relative; padding-left: 54px; font-size: var(--cuid); font-weight: 600; line-height: 1.14; margin-bottom: 30px; }
+.cuid-caja li::before { content: ""; position: absolute; left: 0; top: .36em; width: 28px; height: 28px; border-radius: 50%; background: var(--naranjo); }
+
+.paso-cab { display: grid; grid-template-columns: 116px 1fr; gap: 24px; align-items: center; }
+.f1x1 .paso-cab { grid-template-columns: 96px 1fr; }
+.paso-num .num, .paso-num svg { width: 100%; display: block; overflow: visible; }
+.paso-cab h2 { font-size: var(--paso-h); }
+.paso-texto { font-size: var(--paso-t); font-weight: 600; line-height: 1.15; margin-top: 20px; }
+.puntos { display: flex; gap: 14px; margin-top: 26px; }
+.f1x1 .puntos { margin-top: 16px; }
+.puntos i { width: 22px; height: 22px; border-radius: 50%; border: 4px solid var(--bosque); }
+.puntos i.hecho { background: var(--menta); } .puntos i.activo { background: var(--amarillo); width: 52px; border-radius: 14px; }
+.escenario { margin-top: auto; height: 470px; background: #FFFFFF; border: 5px solid var(--menta); border-radius: 36px; overflow: hidden; flex: 0 0 auto; }
+.f1x1 .escenario { height: 400px; margin-top: 20px; }
+.f1x1 .esc-paso .escenario { height: auto; flex: 1 1 auto; min-height: 330px; }
+.escenario svg { width: 100%; height: 100%; display: block; }
+
+.frase-caja { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; margin-top: 10px; }
+.esc-frase .mancha-fondo { inset: 0; }
+.frase-caja p { position: relative; z-index: 1; font-family: "Fredoka"; font-weight: 600; font-size: var(--frase); line-height: 1.1; text-align: center; max-width: 820px; }
+
+/* Cierre (comun a las 3 plantillas) */
+.esc-cierre { align-items: center; justify-content: center; text-align: center; background: var(--vainilla-logo); }
+.cuadro:has(.esc-cierre) { background: var(--vainilla-logo); }
+.logo-img { width: 860px; mix-blend-mode: darken; margin-top: -30px; }
+.f1x1 .logo-img { width: 680px; }
+.cierre-txt { font-family: "Fredoka"; font-weight: 600; font-size: var(--cierre); line-height: 1.1; margin-top: 6px; }
+.cierre-txt.chico { font-size: var(--cierre-chico); margin-top: 18px; }
+.cierre-txt.cta { font-size: var(--cierre-chico); margin-top: 26px; background: var(--amarillo); padding: 12px 40px 14px; border-radius: 60px; }
+
+/* ---------- Gancho ---------- */
+.esc-gancho { justify-content: center; }
+.esc-gancho .mancha-fondo { left: -60px; right: -60px; top: 8%; height: 66%; }
+.gancho-txt { position: relative; z-index: 1; text-align: center; }
+.gancho-txt p { font-family: "Fredoka"; font-weight: 600; font-size: var(--gancho); line-height: 1.1; margin-bottom: 20px; }
+.gancho-txt p.fuerte { background: #FFFFFF; display: inline-block; padding: 10px 34px 16px; border-radius: 30px; border: 5px solid var(--bosque); margin-top: 16px; }
+.gancho-dib { position: relative; z-index: 1; width: 300px; height: 240px; align-self: center; margin-top: 40px; }
+.f1x1 .gancho-dib { width: 190px; height: 150px; margin-top: 16px; }
+.idea-nombre { font-size: var(--paso-h); margin-top: 26px; }
+.idea-texto { font-size: var(--paso-t); font-weight: 600; line-height: 1.15; margin-top: 14px; }
+.esc-idea .escenario { margin-top: auto; }
+.kit-lista { margin-top: 44px; display: flex; flex-direction: column; gap: 34px; }
+.f1x1 .kit-lista { gap: 22px; margin-top: 30px; }
+.kit-lista li { font-family: "Fredoka"; font-weight: 600; font-size: var(--kit); line-height: 1.12; padding-left: 70px; position: relative; }
+.kit-lista li::before { content: ""; position: absolute; left: 0; top: .22em; width: 44px; height: 44px; border-radius: 50%; background: var(--menta); border: 5px solid var(--bosque); }
+.esc-kit, .esc-o-lista { justify-content: center; }
+
+/* ---------- Oferta ---------- */
+.esc-o-titulo, .esc-o-honesto { justify-content: center; align-items: center; text-align: center; }
+.esc-o-titulo .mancha-fondo { left: -60px; right: -60px; top: 12%; height: 56%; }
+.esc-o-titulo .etiqueta { align-self: center; }
+.o-titulo-txt { position: relative; z-index: 1; margin-top: 30px; }
+.o-titulo-txt p { font-family: "Fredoka"; font-weight: 600; font-size: var(--kit); line-height: 1.12; margin-top: 18px; }
+.o-titulo-txt p.grande { font-size: var(--h1); }
+.o-dib { position: relative; z-index: 1; width: 300px; height: 240px; margin-top: 40px; }
+.f1x1 .o-dib { width: 200px; height: 160px; margin-top: 20px; }
+.esc-o-precio { justify-content: center; }
+.precio-caja { margin-top: 30px; background: #FFFFFF; border: 6px solid var(--bosque); border-radius: 40px; padding: 40px 40px 46px; text-align: center; }
+.precio { font-family: "Fredoka"; font-weight: 600; font-size: var(--precio); line-height: 1; white-space: nowrap; }
+.precio-caja.chico .precio { font-size: calc(var(--precio) * .72); }
+.precio-antes { font-size: var(--nota); font-weight: 600; margin-bottom: 10px; }
+.precio-nota { font-size: var(--nota); font-weight: 600; line-height: 1.15; margin-top: 22px; }
+.f9x16 .paraque-dib { width: 520px; height: 416px; margin-bottom: 40px; }
+.f9x16 .mat-lista { justify-content: flex-start; gap: 46px; margin-top: 70px; flex: 0 0 auto; }
+.f9x16 .mat-lista li { grid-template-columns: 230px 1fr; }
+.f9x16 .mat-dib { width: 230px; height: 184px; }
+.f9x16 .portada-dib { width: 400px; height: 320px; }
+.f9x16 .cuid-caja { margin-top: 10px; }
+.f9x16 .cuid-caja li { margin-bottom: 40px; }
+.f9x16 .esc-paraque .grande { font-size: 96px; }
+.f9x16 .mat-lista span { font-size: 58px; }
+.f9x16 .cuid-caja li { font-size: 62px; }
+.esc-cuidados .cuid-caja { margin-bottom: auto; }
+.tres { display: flex; gap: 6%; width: 100%; height: 100%; align-items: center; }
+.tres > div { flex: 1; height: 100%; }
+.gancho-dib, .o-dib { width: 640px; height: 220px; }
+.f1x1 .gancho-dib, .f1x1 .o-dib { width: 460px; height: 150px; }
+.f9x16 { --kit: 70px; }
+.f9x16 .esc-gancho .gancho-dib { margin-top: 70px; }
+
+/* Sello "Sin probar en casa todavía": texto real, mínimo 40 px */
+.sello { display: inline-block; border: 5px solid var(--naranjo); border-radius: 18px; background: #FFFFFF; padding: 4px 22px 8px; transform: rotate(-2deg); }
+.sello .txt { font-family: "Fredoka"; font-weight: 600; font-size: 40px; line-height: 1.1; white-space: nowrap; }
+.sello.en-cab { position: absolute; left: 0; top: 66px; z-index: 5; }
+.portada-sello { position: relative; z-index: 1; margin-top: 30px; align-self: center; }
+.f1x1 .portada-sello { margin-top: 16px; }
+.honesto-sello { align-self: center; }
+.sello.grande { padding: 10px 34px 14px; } .sello.grande .txt { font-size: 60px; } .f1x1 .sello.grande .txt { font-size: 52px; }
+.gancho-txt p.fuerte { margin-top: 30px; }
+.esc-idea .idea-cab { margin-top: 70px; }

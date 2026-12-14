@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_12_teatro_de_sombras",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_12_teatro_de_sombras_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 12,
+  "nombre": "Teatro de sombras",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:carton",
+  "paraque": "Inventar historias con sombras, tranquilos y sin ensuciar.",
+  "materiales": [
+    {
+      "clave": "generico",
+      "texto": "La linterna del celular",
+      "_original": "La linterna del celular"
+    },
+    {
+      "clave": "carton",
+      "texto": "2 o 3 juguetes o figuras de cartón con…",
+      "_original": "2 o 3 juguetes o figuras de cartón con forma clara (un dinosaurio, un pez)"
+    },
+    {
+      "clave": "generico",
+      "texto": "Un muro liso y claro",
+      "_original": "Un muro liso y claro, o una sábana blanca colgada"
+    },
+    {
+      "clave": "generico",
+      "texto": "Una pieza oscura",
+      "_original": "Una pieza oscura: apaga la luz o cierra las cortinas"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "La luz nunca apunta a los ojos",
+      "La linterna del celular la sostienes tú o…"
+    ],
+    [
+      "Sin velas ni llamas.",
+      "Con poca luz",
+      "Juguetes grandes y sin piezas sueltas."
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Armen el teatro",
+      "texto": "Oscurece un poco la pieza.",
+      "_original": "**Armen el teatro.** Oscurece un poco la pieza. Apoya la linterna del celular en una mesa o sosténla tú, apuntando al muro."
+    },
+    {
+      "anim": "",
+      "titulo": "Descubran las sombras",
+      "texto": "Pon un juguete entre la luz y el muro.",
+      "_original": "**Descubran las sombras.** Pon un juguete entre la luz y el muro. Miren cómo aparece la sombra. Acércalo y aléjalo: cambia de tamaño."
+    },
+    {
+      "anim": "",
+      "titulo": "Inventen una historia",
+      "texto": "Con las manos haz un pájaro o un perro.",
+      "_original": "**Inventen una historia.** Con las manos haz un pájaro o un perro. Tu peque elige un juguete y lo mueve. Hagan voces."
+    },
+    {
+      "anim": "",
+      "titulo": "Cierren la función",
+      "texto": "Aplaudan despacito",
+      "_original": "**Cierren la función.** Aplaudan despacito, apaguen la linterna y enciendan la luz."
+    }
+  ],
+  "frase": "Fin de la función.",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

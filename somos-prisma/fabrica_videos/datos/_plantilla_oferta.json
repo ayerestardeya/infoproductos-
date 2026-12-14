@@ -1,0 +1,13 @@
+{
+  "tipo": "oferta",
+  "slug": "oferta_NN_tema",
+  "version": 1,
+  "_ayuda": "Copia a datos/ofertas/oferta_NN_tema.json. Escenas disponibles: titulo, lista, precio, honesto, cierre (en el orden que quieras, 'dur' en segundos). Los precios van SIEMPRE como token: {precio_lanzamiento}, {precio_despues}, {precio_extra}. La fábrica rechaza cualquier otro número de precio.",
+  "escenas": [
+    { "tipo": "titulo", "dur": 3.4, "etiqueta": "Preventa {preventa}", "lineas": ["{producto}", "Kit digital de 15 juegos"], "dibujo": "tres" },
+    { "tipo": "precio", "dur": 4.8, "etiqueta": "Precio de lanzamiento", "precio": "{precio_lanzamiento}", "lineas": ["+ {regalo} de regalo"] },
+    { "tipo": "honesto", "dur": 3.4, "lineas": ["Los juegos aún no pasan por nuestra casa.", "Te lo decimos de frente."] },
+    { "tipo": "cierre", "dur": 3.6, "lineas": ["Preventa: {preventa}", "{cta}"] }
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

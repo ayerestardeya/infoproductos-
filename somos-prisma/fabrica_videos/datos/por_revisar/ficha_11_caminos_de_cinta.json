@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_11_caminos_de_cinta",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_11_caminos_de_cinta_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 11,
+  "nombre": "Caminos de cinta",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:diarios",
+  "paraque": "Moverse y seguir un camino jugando, sin ensuciar nada.",
+  "materiales": [
+    {
+      "clave": "diarios",
+      "texto": "1 rollo de cinta de papel que no deje…",
+      "_original": "1 rollo de cinta de papel (masking) que no deje marcas"
+    },
+    {
+      "clave": "generico",
+      "texto": "Un piso liso y despejado",
+      "_original": "Un piso liso y despejado"
+    },
+    {
+      "clave": "generico",
+      "texto": "Un peluche o juguete liviano",
+      "_original": "Un peluche o juguete liviano"
+    },
+    {
+      "clave": "generico",
+      "texto": "Calcetines antideslizantes",
+      "_original": "Calcetines antideslizantes (o descalzos)"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "Cinta de papel que no deje marcas.",
+      "Piso sin alfombras sueltas"
+    ],
+    [
+      "Descalzos o con calcetín antideslizante.",
+      "Pega bien los bordes de la cinta para que no…",
+      "Retira tú la cinta al terminar"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Dibujen los caminos",
+      "texto": "Pega la cinta en el piso",
+      "_original": "**Dibujen los caminos.** Pega la cinta en el piso: una línea recta, una con curvas y una en zigzag. Cada una de unos 2 metros."
+    },
+    {
+      "anim": "",
+      "titulo": "Elijan cómo ir",
+      "texto": "Camina por la línea como equilibrista",
+      "_original": "**Elijan cómo ir.** Camina por la línea como equilibrista, con los brazos abiertos. Muéstrale y deja que elija su camino."
+    },
+    {
+      "anim": "",
+      "titulo": "Cambien la forma",
+      "texto": "Vayan en puntitas",
+      "_original": "**Cambien la forma.** Vayan en puntitas, hacia atrás, como gato o como pato. Pueden llevar el peluche en brazos."
+    },
+    {
+      "anim": "",
+      "titulo": "Despejen el piso",
+      "texto": "Tu peque ayuda a despegar la cinta contigo y la…",
+      "_original": "**Despejen el piso.** Tu peque ayuda a despegar la cinta contigo y la pegan en una hoja para botarla. La cinta no va a la boca."
+    }
+  ],
+  "frase": "¡Qué buen camino!",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

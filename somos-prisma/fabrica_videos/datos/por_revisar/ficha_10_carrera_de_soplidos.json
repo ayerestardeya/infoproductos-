@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_10_carrera_de_soplidos",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_10_carrera_de_soplidos_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 10,
+  "nombre": "Carrera de soplidos",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:diarios",
+  "paraque": "Jugar con calma soplando una pelota por una pista.",
+  "materiales": [
+    {
+      "clave": "diarios",
+      "texto": "1 pelota de papel grande",
+      "_original": "1 pelota de papel grande (una hoja de diario arrugada, del tamaño de un puño)"
+    },
+    {
+      "clave": "generico",
+      "texto": "2 bombillas",
+      "_original": "2 bombillas (una para ti y una para tu peque)"
+    },
+    {
+      "clave": "diarios",
+      "texto": "Cinta de papel, 1 trozo de unos 30 cm",
+      "_original": "Cinta de papel (masking), 1 trozo de unos 30 cm"
+    },
+    {
+      "clave": "generico",
+      "texto": "Una mesa o un piso liso",
+      "_original": "Una mesa o un piso liso"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "La pelota de papel es grande",
+      "Solo se sopla."
+    ],
+    [
+      "Cada uno usa su propia bombilla.",
+      "Haz pausas cada pocos soplidos.",
+      "Retira tú la cinta al terminar."
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Armen la pista",
+      "texto": "Pega la cinta en el piso o la mesa como línea…",
+      "_original": "**Armen la pista.** Pega la cinta en el piso o la mesa como línea de partida. Marca una meta a un par de pasos."
+    },
+    {
+      "anim": "",
+      "titulo": "Practiquen el soplido",
+      "texto": "Cada uno con su bombilla.",
+      "_original": "**Practiquen el soplido.** Cada uno con su bombilla. Soplen aire suave hacia la mano, como si apagaran una vela de cumpleaños."
+    },
+    {
+      "anim": "",
+      "titulo": "¡A la carrera!",
+      "texto": "Pon la pelota en la partida.",
+      "_original": "**¡A la carrera!** Pon la pelota en la partida. Tu peque sopla con la bombilla y la pelota avanza hasta la meta. Después te toca a ti."
+    },
+    {
+      "anim": "",
+      "titulo": "Cierren con calma",
+      "texto": "Dan un último soplido largo y despacito.",
+      "_original": "**Cierren con calma.** Dan un último soplido largo y despacito. Retiren la cinta y guarden la pelota."
+    }
+  ],
+  "frase": "Respiramos juntos.",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

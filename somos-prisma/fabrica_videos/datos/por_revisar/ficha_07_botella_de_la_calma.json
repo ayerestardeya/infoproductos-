@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_07_botella_de_la_calma",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_07_botella_de_la_calma_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 7,
+  "nombre": "Botella de la calma",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:recipientes",
+  "paraque": "Mirar cómo el color se mueve y se asienta, sentado y en silencio.",
+  "materiales": [
+    {
+      "clave": "recipientes",
+      "texto": "1 botella plástica transparente de 500…",
+      "_original": "1 botella plástica transparente de 500 ml, con tapa"
+    },
+    {
+      "clave": "recipientes",
+      "texto": "Agua tibia con 3 gotas de colorante",
+      "_original": "Agua tibia (unos 3/4 de la botella) con 3 gotas de colorante, y 1/4 de taza de aceite"
+    },
+    {
+      "clave": "diarios",
+      "texto": "Cinta de embalaje o cinta de papel",
+      "_original": "Cinta de embalaje o cinta de papel"
+    },
+    {
+      "clave": "recipientes",
+      "texto": "1 embudo o jarro con pico",
+      "_original": "1 embudo o jarro con pico (opcional)"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "Solo botella plástica, nada de vidrio.",
+      "La tapa la cierra y la sella el adulto con…"
+    ],
+    [
+      "No lleves el contenido a la boca.",
+      "Nada de escarcha suelta",
+      "No se aprieta ni se golpea fuerte"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Prepárala juntos",
+      "texto": "Tu peque mira cómo echas el agua con colorante…",
+      "_original": "**Prepárala juntos.** Tu peque mira cómo echas el agua con colorante en la botella. Tú pones el aceite al final y llenas hasta casi arriba."
+    },
+    {
+      "anim": "",
+      "titulo": "Séllala",
+      "texto": "El adulto cierra la tapa bien apretada y la…",
+      "_original": "**Séllala.** El adulto cierra la tapa bien apretada y la sella con cinta alrededor. Tu peque ayuda a pasar la cinta."
+    },
+    {
+      "anim": "",
+      "titulo": "Agítala y mira",
+      "texto": "Dale la botella a tu peque",
+      "_original": "**Agítala y mira.** Dale la botella a tu peque, que la mueva y la deje quieta. Miren cómo el color baja y las burbujas suben."
+    },
+    {
+      "anim": "",
+      "titulo": "Respiren con ella",
+      "texto": "Cuando la botella se asienta",
+      "_original": "**Respiren con ella.** Cuando la botella se asienta, respiren hondo juntos, mirando cómo se calma el color."
+    }
+  ],
+  "frase": "Miremos cómo se va calmando.",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

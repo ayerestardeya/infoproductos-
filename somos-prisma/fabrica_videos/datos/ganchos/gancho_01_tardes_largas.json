@@ -1,0 +1,17 @@
+{
+  "tipo": "gancho",
+  "slug": "gancho_01_tardes_largas",
+  "version": 1,
+  "_nota": "Gancho basado en la página de venta (sección '¿Te pasa?') y el titular A. Sin precio.",
+  "gancho": ["¿Tarde larga, calor", "y tu peque quiere jugar?", "Unos 10 minutos con cosas de la casa"],
+  "dibujo": "tres",
+  "titulo_ideas": "Idea",
+  "ideas": [
+    { "nombre": "Tormenta de papel", "texto": "Arrugar, lanzar y guardar.", "anim": "tormenta_llover" },
+    { "nombre": "Esponja sedienta", "texto": "Pasar agua apretando.", "anim": "esponja_apretar" },
+    { "nombre": "El semáforo de mi cuerpo", "texto": "Moverse y hacer estatua.", "anim": "semaforo_jugar" }
+  ],
+  "kit": ["15 juegos de unos 10 minutos", "Con cosas que ya tienes en casa", "Para peques de 3 a 6 años"],
+  "cierre": ["Preventa: {preventa}", "{cta}"],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

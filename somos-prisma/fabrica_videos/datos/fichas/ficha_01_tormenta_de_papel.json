@@ -1,0 +1,30 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_01_tormenta_de_papel",
+  "version": 1,
+  "_fuente": "Drive 4_Motor motor v4 content/verano_con_calma/video_dia1_tormenta_de_papel.md + docs/fichas_01_03_referencia_kit_v3.md",
+  "numero": 1,
+  "nombre": "Tormenta de papel",
+  "edad": "3 a 6 años",
+  "duracion": "10 a 15 min",
+  "dibujo": "papel",
+  "paraque": "Soltar energía jugando con papel.",
+  "materiales": [
+    { "clave": "diarios", "texto": "Diarios, revistas u hojas de reciclaje" },
+    { "clave": "caja", "texto": "Caja o canasto grande" },
+    { "clave": "alfombra", "texto": "Espacio despejado, mejor con alfombra" }
+  ],
+  "cuidados": [
+    ["Un adulto presente todo el tiempo.", "El papel no va a la boca.", "El papel resbala: sin correr ni saltar."],
+    ["Nada de boletas térmicas.", "Saca los corchetes.", "Nada de bolsas plásticas."]
+  ],
+  "pasos": [
+    { "anim": "tormenta_preparar", "titulo": "Preparen la tormenta", "texto": "Rompan tiras y arruguen pelotas." },
+    { "anim": "tormenta_llover", "titulo": "¡Que llueva!", "texto": "Lancen hacia arriba. Nunca a la cara." },
+    { "anim": "tormenta_calma", "titulo": "La tormenta se calma", "texto": "Lancen despacito y soplen suave." },
+    { "anim": "tormenta_guardar", "titulo": "Guarden la tormenta", "texto": "Todo a la caja, contando pelotas." }
+  ],
+  "frase": "Aquí estoy contigo.",
+  "cierre": ["{producto}", "15 juegos · Preventa {preventa}"],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

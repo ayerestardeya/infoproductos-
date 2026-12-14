@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>{{TITULO}}</title>
+<link rel="stylesheet" href="estilos.css">
+<script src="gsap.min.js"></script>
+</head>
+<body class="f{{FORMATO}} t-{{TIPO}}">
+<div id="root" data-composition-id="root" data-width="{{ANCHO}}" data-height="{{ALTO}}" data-duration="{{DURACION}}" data-fps="30">
+  <div id="filtros"></div>
+  <div class="cuadro"><div class="zona" id="lienzo"></div></div>
+  <!-- precarga de fuentes -->
+  <div class="precarga"><span style="font-family:Fredoka;font-weight:600">a</span><span style="font-family:'DM Sans';font-weight:400">a</span><span style="font-family:'DM Sans';font-weight:600">a</span><span style="font-family:'DM Sans';font-weight:700">a</span></div>
+</div>
+<script>window.__DATOS = {{DATOS}}; window.__MARCA = {{MARCA}}; window.__FORMATO = "{{FORMATO}}";</script>
+<script src="app.js"></script>
+</body>
+</html>

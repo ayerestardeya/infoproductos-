@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_13_busqueda_de_colores",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_13_busqueda_de_colores_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 13,
+  "nombre": "Búsqueda de colores",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:caja",
+  "paraque": "Moverse buscando cosas de un color por la casa.",
+  "materiales": [
+    {
+      "clave": "caja",
+      "texto": "1 canasto o bolsa de tela",
+      "_original": "1 canasto o bolsa de tela"
+    },
+    {
+      "clave": "diarios",
+      "texto": "1 hoja con un color",
+      "_original": "1 hoja con un color (pintada con lápices o recortada de una revista)"
+    },
+    {
+      "clave": "generico",
+      "texto": "Cosas de la pieza o el living",
+      "_original": "Cosas de la pieza o el living: un calcetín, un libro, un peluche"
+    },
+    {
+      "clave": "generico",
+      "texto": "Un adulto que decide dónde se puede…",
+      "_original": "Un adulto que decide dónde se puede buscar"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto presente todo el tiempo.",
+      "Se busca caminando, sin correr.",
+      "Nada de cocina, baño ni enchufes."
+    ],
+    [
+      "Solo cosas que tú apruebas",
+      "Nada de piezas chicas",
+      "Antes de empezar"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Elijan el color",
+      "texto": "Muestra la hoja y di el color.",
+      "_original": "**Elijan el color.** Muestra la hoja y di el color. Dale el canasto a tu peque."
+    },
+    {
+      "anim": "",
+      "titulo": "Marca la zona",
+      "texto": "Muestra dónde se puede buscar",
+      "_original": "**Marca la zona.** Muestra dónde se puede buscar: la pieza y el living. Tú apruebas cada cosa antes de ponerla en el canasto."
+    },
+    {
+      "anim": "",
+      "titulo": "¡A buscar!",
+      "texto": "Tu peque busca cosas de ese color y las trae…",
+      "_original": "**¡A buscar!** Tu peque busca cosas de ese color y las trae caminando. Celebren cada hallazgo."
+    },
+    {
+      "anim": "",
+      "titulo": "Cambien de color",
+      "texto": "Elijan otro color y repitan.",
+      "_original": "**Cambien de color.** Elijan otro color y repitan. Al final, devuelvan todo a su lugar."
+    }
+  ],
+  "frase": "¡Encontraste todo!",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

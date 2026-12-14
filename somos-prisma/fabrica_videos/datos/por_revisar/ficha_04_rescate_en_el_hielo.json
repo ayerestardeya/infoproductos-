@@ -1,0 +1,79 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_04_rescate_en_el_hielo",
+  "version": 1,
+  "_fuente": "somos-prisma/entregas/fichas/ficha_04_rescate_en_el_hielo_v1_2026-12-14_BORRADOR.md",
+  "_revisar": "Importado y acortado de forma automática. Revisa cada texto contra la ficha, corrige y mueve este archivo a datos/fichas/. Los pasos sin \"anim\" usan la animación genérica (materiales + manos).",
+  "numero": 4,
+  "nombre": "Rescate en el hielo",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:recipientes",
+  "paraque": "Un juego fresco para días de calor: rescatar juguetes atrapados en hielo.",
+  "materiales": [
+    {
+      "clave": "recipientes",
+      "texto": "1 pote plástico de 1 litro",
+      "_original": "1 pote plástico de 1 litro, con 3 juguetes de plástico grandes"
+    },
+    {
+      "clave": "agua",
+      "texto": "Agua para congelar",
+      "_original": "Agua para congelar (la que cubra los juguetes)"
+    },
+    {
+      "clave": "recipientes",
+      "texto": "1 jarro con 2 tazas de agua tibia",
+      "_original": "1 jarro con 2 tazas de agua tibia (nunca caliente)"
+    },
+    {
+      "clave": "bandeja",
+      "texto": "1 bandeja con borde y una toalla",
+      "_original": "1 bandeja con borde y una toalla"
+    }
+  ],
+  "cuidados": [
+    [
+      "Un adulto al lado todo el tiempo",
+      "Usa solo juguetes de plástico grandes",
+      "El agua siempre tibia, nunca caliente."
+    ],
+    [
+      "El hielo no va a la boca.",
+      "Nada de vidrio: ni potes ni vasos.",
+      "Seca el agua del piso apenas se derrame para…"
+    ]
+  ],
+  "pasos": [
+    {
+      "anim": "",
+      "titulo": "Atrapa a los juguetes",
+      "texto": "La noche antes",
+      "_original": "**Atrapa a los juguetes.** La noche antes, el adulto pone los juguetes en el pote, los cubre con agua y lo deja en el congelador."
+    },
+    {
+      "anim": "",
+      "titulo": "Arma la estación",
+      "texto": "Pon la toalla en el piso o en el patio",
+      "_original": "**Arma la estación.** Pon la toalla en el piso o en el patio, la bandeja encima y saca el bloque de hielo. Cuéntale que los juguetes están atrapados."
+    },
+    {
+      "anim": "",
+      "titulo": "¡A rescatarlos!",
+      "texto": "Tu peque echa el agua tibia de a poquito con el…",
+      "_original": "**¡A rescatarlos!** Tu peque echa el agua tibia de a poquito con el jarro y mira cómo el hielo se derrite. Pueden tocarlo con las manos y escuchar cómo cruje."
+    },
+    {
+      "anim": "",
+      "titulo": "Celebren y sequen",
+      "texto": "Cuando el juguete sale, lo celebran.",
+      "_original": "**Celebren y sequen.** Cuando el juguete sale, lo celebran. Después secan la bandeja y el piso con la toalla."
+    }
+  ],
+  "frase": "Lo rescatamos juntos.",
+  "cierre": [
+    "{producto}",
+    "15 juegos · Preventa {preventa}"
+  ],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}

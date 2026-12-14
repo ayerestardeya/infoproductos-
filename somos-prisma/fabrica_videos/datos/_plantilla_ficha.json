@@ -1,0 +1,30 @@
+{
+  "tipo": "ficha",
+  "slug": "ficha_NN_nombre_del_juego",
+  "version": 1,
+  "_ayuda": "Copia este archivo a datos/fichas/ficha_NN_nombre.json (sin el guion bajo inicial) y llena los textos. Textos cortos: materiales hasta ~40 letras, pasos ~45, cuidados ~45. Claves de dibujo: diarios, caja, alfombra, recipientes, esponja, agua, bandeja, carton, tempera, pincel, plato, tijeras (otra palabra = dibujo genérico). anim: tormenta_*, esponja_*, semaforo_* o vacío (animación genérica).",
+  "numero": 0,
+  "nombre": "Nombre del juego",
+  "edad": "3 a 6 años",
+  "duracion": "10 min",
+  "dibujo": "mat:caja",
+  "paraque": "Para qué sirve, en una línea.",
+  "materiales": [
+    { "clave": "caja", "texto": "Material 1" },
+    { "clave": "agua", "texto": "Material 2" },
+    { "clave": "bandeja", "texto": "Material 3" }
+  ],
+  "cuidados": [
+    ["Un adulto presente todo el tiempo.", "Cuidado 2.", "Cuidado 3."],
+    ["Cuidado 4.", "Cuidado 5.", "Cuidado 6."]
+  ],
+  "pasos": [
+    { "anim": "", "titulo": "Paso 1", "texto": "Qué se hace, corto." },
+    { "anim": "", "titulo": "Paso 2", "texto": "Qué se hace, corto." },
+    { "anim": "", "titulo": "Paso 3", "texto": "Qué se hace, corto." },
+    { "anim": "", "titulo": "Paso 4", "texto": "Qué se hace, corto." }
+  ],
+  "frase": "Frase para decirle a tu peque.",
+  "cierre": ["{producto}", "15 juegos · Preventa {preventa}"],
+  "musica": "audio/musica_calma_original_v1.m4a"
+}
