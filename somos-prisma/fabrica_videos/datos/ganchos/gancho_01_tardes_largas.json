@@ -1,7 +1,7 @@
 {
   "tipo": "gancho",
   "slug": "gancho_01_tardes_largas",
-  "version": 1,
+  "version": 2,
   "_nota": "Gancho basado en la página de venta (sección '¿Te pasa?') y el titular A. Sin precio.",
   "gancho": ["¿Tarde larga, calor", "y tu peque quiere jugar?", "Unos 10 minutos con cosas de la casa"],
   "dibujo": "tres",
