@@ -105,11 +105,11 @@ Ejemplo transferencia: 7.990 × 0,99% × 1,19 + 100 × 1,19 = 213.
 
 Ejemplo: 7.990 − 7.990 × 0,099 − 0,50 × 900 = 6.749.
 
-## 6. Tabla resumen
+## 6. Tabla resumen (todas las cifras sin leer en página oficial: por confirmar)
 
 | | Mercado Pago | Flow | Hotmart |
 |---|---|---|---|
-| Comisión | 2,89%–3,19% + IVA (por confirmar) | 2,89%–3,19% + IVA tarjeta; 0,99% + $100 + IVA transferencia | 9,9% + 0,50 o 1,00 USD (por confirmar) |
+| Comisión | 2,89%–3,19% + IVA (por confirmar) | 2,89%–3,19% + IVA tarjeta; 0,99% + $100 + IVA transferencia (por confirmar) | 9,9% + 0,50 o 1,00 USD (por confirmar) |
 | Queda a 7.990 | 7.687 a 7.715 | 7.687 a 7.777 | 6.199 a 6.749 |
 | Cambia por plazo | Sí | Sí | [DATO PENDIENTE] |
 | Entrega el PDF sola | [DATO PENDIENTE] | [DATO PENDIENTE] | Probable, por confirmar |

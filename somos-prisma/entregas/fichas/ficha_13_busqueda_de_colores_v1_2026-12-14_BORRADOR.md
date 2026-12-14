@@ -25,6 +25,7 @@ EDAD 3 a 6 años · PREPARACIÓN unos 5 min · JUEGO unos 10 min
 - Se busca caminando, sin correr.
 - Nada de cocina, baño ni enchufes.
 - Solo cosas que tú apruebas: nada filoso, frágil ni de vidrio.
+- Nada de piezas chicas: si cabe en un rollo de papel higiénico, no va al canasto.
 - Antes de empezar, despeja el piso y cierra puertas de escaleras.
 - Las cosas vuelven a su lugar al terminar.
 

@@ -178,8 +178,8 @@ El precio es en pesos chilenos. No hay cobros en dólares.
 **¿Esto es real o es una estafa?**
 Es una duda justa. Aquí va lo que puedes verificar:
 
-- Somos Prisma. Este kit es nuestro primer producto.
-- Puedes ver 3 páginas de muestra antes de pagar.
+- Somos Prisma, una marca chilena. Este kit es nuestro primer producto. [DATO PENDIENTE: confirmar]
+- Puedes ver 3 páginas de muestra antes de pagar. [DATO PENDIENTE: subir las 3 páginas de muestra]
 - El precio está a la vista, en pesos.
 - No pedimos datos que no necesitemos para entregarte el kit.
 - Nuestros juegos están Sin probar en casa todavía, y lo decimos arriba.

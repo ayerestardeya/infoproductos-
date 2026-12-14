@@ -18,7 +18,7 @@ EDAD 3 a 6 años · PREPARACIÓN unos 5 min · JUEGO unos 10 min
 1. **Dibujen los caminos.** Pega la cinta en el piso: una línea recta, una con curvas y una en zigzag. Cada una de unos 2 metros.
 2. **Elijan cómo ir.** Camina por la línea como equilibrista, con los brazos abiertos. Muéstrale y deja que elija su camino.
 3. **Cambien la forma.** Vayan en puntitas, hacia atrás, como gato o como pato. Pueden llevar el peluche en brazos.
-4. **Despejen el piso.** Tu peque ayuda a despegar la cinta contigo y la hacen una bolita.
+4. **Despejen el piso.** Tu peque ayuda a despegar la cinta contigo y la pegan en una hoja para botarla. La cinta no va a la boca.
 
 **Cuidados · léelos antes**
 - Un adulto presente todo el tiempo.

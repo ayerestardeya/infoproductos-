@@ -8,6 +8,7 @@ Período que cubre: 4 de enero al 28 de febrero de 2027 (8 semanas) [DATO PENDIE
 Los 15 juegos del kit están **Sin probar en casa todavía**.
 
 ## Cómo usarlo
+- Antes de cada juego, lee los cuidados de su ficha. Un adulto acompaña siempre.
 - Pégalo en el refri y mira el juego del día. Son unos 10 minutos.
 - Marca "✔ jugamos" cuando jueguen. Si quieres, deja tu peque marcar con un lápiz de color.
 - Si un día no se puede, no pasa nada. Sigue con el de mañana, o repite uno que les gustó.
@@ -61,7 +62,7 @@ Parte el lunes 4 de enero, el día de la preventa.
   ☐ ✔ jugamos
 - **Martes 12** · Juego 4: Rescate en el hielo (agua)  
   ☐ ✔ jugamos
-- **Miércoles 13** · Juego 6: Cucharas y arroz (tranquilo)  
+- **Miércoles 13** · Juego 6: Cucharas y arroz (tranquilo · el arroz no va a la boca)  
   ☐ ✔ jugamos
 - **Jueves 14** · Juego 11: Caminos de cinta (moverse, sin ensuciar)  
   ☐ ✔ jugamos
@@ -178,7 +179,7 @@ Parte el lunes 4 de enero, el día de la preventa.
   ☐ ✔ jugamos
 - **Miércoles 3** · Juego 11: Caminos de cinta (moverse, sin ensuciar)  
   ☐ ✔ jugamos
-- **Jueves 4** · Juego 6: Cucharas y arroz (tranquilo)  
+- **Jueves 4** · Juego 6: Cucharas y arroz (tranquilo · el arroz no va a la boca)  
   ☐ ✔ jugamos
 - **Viernes 5** · Juego 13: Búsqueda de colores (moverse)  
   ☐ ✔ jugamos
@@ -296,7 +297,7 @@ Parte el lunes 4 de enero, el día de la preventa.
   ☐ ✔ jugamos
 - **Jueves 25** · Juego 13: Búsqueda de colores (moverse)  
   ☐ ✔ jugamos
-- **Viernes 26** · Juego 6: Cucharas y arroz (tranquilo)  
+- **Viernes 26** · Juego 6: Cucharas y arroz (tranquilo · el arroz no va a la boca)  
   ☐ ✔ jugamos
 - **Sábado 27** · Repetir el favorito de la semana  
   ☐ ✔ jugamos

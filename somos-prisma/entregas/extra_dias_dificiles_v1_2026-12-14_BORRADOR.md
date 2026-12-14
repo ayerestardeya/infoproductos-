@@ -111,8 +111,8 @@ Sopla tú sola, tranquila, y deja la invitación abierta.
 **Materiales:** Ninguno.
 
 **Cómo**
-1. Pregunta primero: "¿Quieres un abrazo de oso apretado?"
-2. Si dice que sí, abrázalo firme y despacio, sin soltar de golpe.
+1. Pregunta primero: "¿Quieres un abrazo de oso?"
+2. Si dice que sí, abrázalo con suavidad, sin apretar fuerte.
 3. Cuenten juntos hasta 5.
 4. Suelta cuando él o ella lo pida.
 

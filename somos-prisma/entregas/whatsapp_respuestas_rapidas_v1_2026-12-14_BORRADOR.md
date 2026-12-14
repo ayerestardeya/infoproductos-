@@ -114,7 +114,7 @@ Formato: atajo · cuándo usarla · texto exacto. Máximo ~400 caracteres y 1 em
 
 > No pasa nada. Son 15 juegos distintos: prueba otro.
 >
-> Cada ficha también trae una idea para los días difíciles. Si no resulta, se deja para otro día.
+> Si no resulta, se deja para otro día.
 
 ## /garantia
 

@@ -27,3 +27,8 @@ proyecto) — se creó sin querer una vez al probarla. Se borró con
 confirmación explícita y se creó `tools/claude-usage/run.sh`, que fuerza 
 `CLAUDE_USAGE_DB` a una ruta dentro del proyecto. Usar siempre ese 
 wrapper, nunca `python cli.py` directo, para no romper el aislamiento.
+
+## 2026-12-14 — Borradores de preventa Somos Prisma
+- Carpeta `somos-prisma/` creada (no existía): CLAUDE.md con reglas, `docs/` (referencias) y `entregas/` (todo _BORRADOR).
+- El kit v3 NO está en la rama amazing-babbage (solo el informe de competencia); vive en Drive "Somos Prisma". La lista real de 15 actividades no se encontró: fichas 4-15 son propuesta.
+- Las páginas oficiales de Mercado Pago, Flow, Hotmart y Payku no se pueden abrir desde la red de la sesión: las comisiones quedaron por confirmar.

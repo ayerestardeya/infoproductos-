@@ -24,7 +24,8 @@ EDAD 3 a 6 años · PREPARACIÓN unos 5 min · JUEGO unos 10 min
 - Un adulto al lado todo el tiempo, aunque sea poca agua.
 - Agua tibia y poca: 2 o 3 cm. Tócala tú antes.
 - Jabón suave, lejos de los ojos. Si le cae, enjuaga con agua limpia.
-- Solo juguetes de plástico que se puedan mojar. Nada con pilas ni enchufes.
+- Solo juguetes de plástico grandes que se puedan mojar, sin piezas chicas. Nada con pilas ni enchufes.
+- El jabón, el agua y el cepillo no van a la boca.
 - Seca el piso durante y al final para que nadie se resbale.
 - Vacía la fuente al terminar.
 
