@@ -32,7 +32,7 @@ ul { list-style: none; }
 
 /* Cabecera persistente + sello */
 .cabecera { position: absolute; left: 0; top: 4px; font-family: "Fredoka"; font-weight: 600; font-size: var(--cab); line-height: 1.1; max-width: 640px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.f1x1 .esc-paraque, .esc-materiales, .esc-cuidados, .esc-paso, .esc-frase { padding-top: var(--cab-alto); }
+.esc-paraque, .esc-materiales, .esc-cuidados, .esc-paso, .esc-frase { padding-top: var(--cab-alto); }
 .esc-idea { padding-top: 96px; }
 
 .etiqueta { align-self: flex-start; font-family: "Fredoka"; font-weight: 600; font-size: var(--eti); line-height: 1.1; padding: 14px 38px 16px; position: relative; z-index: 2; }

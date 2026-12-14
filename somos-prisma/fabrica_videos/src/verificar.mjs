@@ -62,6 +62,14 @@ export async function revisarEnNavegador(dir, M, fmt, cuadros = null) {
         if (cortado) out.malos.push(`"${txt.slice(0, 40)}" cortado`);
         if (fs < min) out.malos.push(`"${txt.slice(0, 40)}" letra ${fs}px (mín ${min})`);
       }
+      // Textos que se tapan entre sí (visibles, más de 6 px de cruce en ambos ejes)
+      const vis = [...document.querySelectorAll('.txt')].filter((el) => { let op = 1; for (let n = el; n && n !== document.body; n = n.parentElement) op *= +getComputedStyle(n).opacity; return op >= 0.98 && el.innerText.trim(); });
+      for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+        const a = vis[i], b = vis[j]; if (a.contains(b) || b.contains(a)) continue;
+        const r = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+        const dx = Math.min(r.right, q.right) - Math.max(r.left, q.left), dy = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
+        if (dx > 6 && dy > 6) out.malos.push(`"${a.innerText.trim().slice(0, 25)}" tapa a "${b.innerText.trim().slice(0, 25)}"`);
+      }
       return out;
     }, { t, Z, min: M.limites.letra_min_px });
     r.malos.forEach((m) => problemas.add(`t=${t.toFixed(2)} ${m}`.replace(/^t=[\d.]+ /, (x) => x)));
